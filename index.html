@@ -40,8 +40,6 @@ body {
   margin-bottom: 22px;
 }
 
-/* LIBRO */
-
 .libro {
   width: min(94vw, 920px);
   height: min(64vw, 590px);
@@ -207,7 +205,7 @@ body {
   font-size: 10px;
 }
 
-/* FOTOGRAFÍAS CADA 3 PÁGINAS */
+/* FOTOGRAFÍAS */
 
 .foto {
   display: block;
@@ -234,30 +232,113 @@ body {
   font-size: 12px;
 }
 
-/* CANCIÓN */
+/* REPRODUCTOR MP3 */
 
-.cancion {
+.reproductor {
   position: absolute;
-  right: 13px;
-  bottom: 29px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  background: #edf7f0;
-  color: #247b49;
-  border: 1px solid #c5e3d0;
-  border-radius: 20px;
-  padding: 6px 9px;
-  font-size: 9px;
-  text-decoration: none;
-  z-index: 4;
+  right: 12px;
+  bottom: 24px;
+  width: min(88%, 245px);
+  padding: 9px 10px 8px;
+  background: #f8faff;
+  color: #25344b;
+  border: 1px solid #d7e1ef;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px #344d7020;
+  z-index: 6;
+  font-family: 'Montserrat', sans-serif;
 }
 
-.cancion span {
+.reproductor-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reproductor-info { min-width: 0; }
+
+.reproductor-nombre {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.reproductor-artista {
+  margin-top: 3px;
+  color: #78869a;
+  font-size: 8px;
+}
+
+.reproductor-corazon {
+  color: #e64b72;
+  font-size: 17px;
+}
+
+.reproductor-onda {
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin: 5px 0 2px;
+  overflow: hidden;
+}
+
+.reproductor-onda span {
+  display: block;
+  flex: 0 0 2px;
+  border-radius: 4px;
+  background: #6f8db5;
+}
+
+.reproductor-tiempos {
+  display: flex;
+  justify-content: space-between;
+  color: #7c899b;
+  font-size: 8px;
+}
+
+.reproductor-progreso {
+  width: 100%;
+  height: 4px;
+  margin: 3px 0 2px;
+  accent-color: #496b9b;
+  cursor: pointer;
+}
+
+.reproductor-botones {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 3px;
+}
+
+.reproductor-botones button {
+  border: 0;
+  padding: 3px;
+  background: transparent;
+  color: #344b6b;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.reproductor-botones .reproductor-play {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: #273b58;
+  color: white;
   font-size: 14px;
 }
 
-/* DOBLE PÁGINA CON FOTOGRAFÍA */
+.reproductor-botones button.activo {
+  color: #e64b72;
+}
+
+/* DOBLE PÁGINA */
 
 .doble-imagen {
   position: absolute;
@@ -349,7 +430,7 @@ body {
   line-height: 1.4;
 }
 
-/* ANIMACIÓN DE PASAR HOJAS */
+/* ANIMACIÓN */
 
 .hoja-animada {
   position: absolute;
@@ -431,7 +512,7 @@ body {
   color: #49678c;
 }
 
-/* RESPONSIVE CELULAR */
+/* CELULAR */
 
 @media(max-width:600px) {
 
@@ -487,15 +568,22 @@ body {
     margin: 10px auto;
   }
 
-  .cancion {
+  .reproductor {
     right: 5px;
-    bottom: 27px;
-    padding: 5px 6px;
-    font-size: 7px;
-    gap: 3px;
+    bottom: 23px;
+    width: 90%;
+    padding: 6px 7px 5px;
   }
 
-  .cancion span {
+  .reproductor-nombre { font-size: 8px; }
+  .reproductor-artista { font-size: 7px; }
+  .reproductor-onda { height: 17px; margin: 3px 0 1px; }
+  .reproductor-tiempos { font-size: 7px; }
+  .reproductor-botones button { font-size: 12px; }
+
+  .reproductor-botones .reproductor-play {
+    width: 27px;
+    height: 27px;
     font-size: 12px;
   }
 
@@ -560,7 +648,7 @@ body {
 
 <div class="escena">
 
-  <div class="titulo">Un pequeño libro para ti 💙</div>
+  <div class="titulo"></div>
 
   <div class="libro" id="libro">
 
@@ -569,18 +657,17 @@ body {
     <div class="portada" id="portada" onclick="abrirLibro()">
       <div class="portada-contenido">
         <h1></h1>
-        <p>UN LIBRO HECHO CON AMOR</p>
+        <p></p>
         <div class="corazon">💗</div>
-        <div class="abrir">ABRIR </div>
+        <div class="abrir">ABRIR</div>
       </div>
     </div>
 
-    <!-- PÁGINAS ABIERTAS -->
+    <!-- PÁGINAS -->
 
     <div class="paginas">
 
       <div class="pagina izquierda" id="izquierda"></div>
-
       <div class="pagina derecha" id="derecha"></div>
 
       <div class="hoja-animada" id="hoja">
@@ -605,35 +692,27 @@ body {
     </button>
   </div>
 
-  <div class="instruccion">
-    💙 Utiliza los botones para pasar las páginas.
-  </div>
+  <div class="instruccion"></div>
 
 </div>
 
 <script>
 
-/* ==========================================
-   CONFIGURACIÓN
-========================================== */
+/* CONFIGURACIÓN */
 
-// Páginas que forman una fotografía panorámica.
 const dobles = [9, 19, 29, 39, 49];
 
-// Páginas que llevan un espacio para canción.
 const paginasCancion = [5, 13, 25, 32, 47, 55];
 
-// Enlaces de canciones. Sustituye cada URL por tu enlace.
 const canciones = {
-  5: "https://open.spotify.com/",
-  13: "https://open.spotify.com/",
-  25: "https://open.spotify.com/",
-  32: "https://open.spotify.com/",
-  47: "https://open.spotify.com/",
-  55: "https://open.spotify.com/"
+  5:  { archivo: "musica/Bruno_Mars.mp3", nombre: "Locked Out Of Heaven", artista: "Bruno Mars" },
+  13: { archivo: "musica/crecer_german.mp3", nombre: "Lo Que Te Amo", artista: "Crecer German" },
+  25: { archivo: "musica/cancion3.mp3", nombre: "Canción 3", artista: "Para ti ❤️" },
+  32: { archivo: "musica/cancion4.mp3", nombre: "Canción 4", artista: "Para ti ❤️" },
+  47: { archivo: "musica/cancion5.mp3", nombre: "Canción 5", artista: "Para ti ❤️" },
+  55: { archivo: "musica/cancion6.mp3", nombre: "Canción 6", artista: "Para ti ❤️" }
 };
 
-// Fotografías de doble página.
 const fotosDobles = {
   9: "imagenes/doble-1.png",
   19: "imagenes/doble-2.png",
@@ -642,83 +721,18 @@ const fotosDobles = {
   49: "imagenes/doble-5.png"
 };
 
-// Fotografía de la última página.
-const fotoFinal = "imagenes/ultima-0.png";
+const fotoFinal = "imagenes/ultima.png";
 
-/* ==========================================
-   CONTENIDO DE LAS 60 PÁGINAS
-========================================== */
+/* CONTENIDO DE LAS 60 PÁGINAS */
 
-const titulos = [
-"Un poquito de nosotros",
-"Todo comenzó",
-"Mi persona favorita",
-"Una sonrisa",
-"Una canción para ti",
-"Lo que me haces sentir",
-"Gracias",
-"Una fotografía",
-"Un recuerdo inolvidable",
-"Nuestro momento favorito",
-"Dos corazones",
-"Contigo",
-"Melodías de amor",
-"Tus abrazos",
-"Me encantas",
-"Mi felicidad",
-"Lo que admiro de ti",
-"Mis días contigo",
-"Una promesa",
-"Nuestro mundo",
-"Pequeños detalles",
-"Mi lugar seguro",
-"Si pudiera elegir",
-"Un recuerdo más",
-"Nuestra canción",
-"Lo que deseo",
-"Gracias por existir",
-"Un futuro juntos",
-"Mi fotografía favorita",
-"Un pedacito de nosotros",
-"Nunca olvides",
-"Te quiero",
-"Más recuerdos",
-"Nuestro camino",
-"Mi deseo para nosotros",
-"Momentos únicos",
-"Mi persona especial",
-"Lo bonito de coincidir",
-"Siempre tú",
-"Una historia bonita",
-"Mi mejor casualidad",
-"Un abrazo eterno",
-"Todo lo que compartimos",
-"Nuestro pequeño universo",
-"Una aventura más",
-"Mi razón para sonreír",
-"Lo que viene después",
-"Nuestro recuerdo favorito",
-"Un amor bonito",
-"Siempre en mi corazón",
-"Mi sueño contigo",
-"Lo que falta por vivir",
-"Una historia sin final",
-"Mi lugar favorito",
-"Por muchos momentos más",
-"Un día a la vez",
-"Mi deseo más bonito",
-"Gracias por cada instante",
-"El comienzo de más capítulos",
-"Nuestro para siempre",
-"Nuestra historia continúa"
-];
+const titulos = [];
 
 const textos = [
 "Este pequeño libro está hecho especialmente para ti. Quiero guardar aquí algunos pensamientos, recuerdos y sentimientos que hacen que nuestra historia sea tan especial.",
 "Hay momentos que parecen pequeños cuando suceden, pero con el tiempo se convierten en recuerdos enormes. Así comenzó nuestra historia, sin saber todo lo bonito que vendría después.",
 "Entre tantas personas en el mundo, tuve la suerte de encontrarte. Me encanta poder compartir contigo mis días, mis pensamientos y hasta mis tonterías.",
 "Me gusta cuando sonríes, cuando haces bromas y cuando consigues que un día cualquiera se convierta en uno de mis favoritos.",
-"Hay canciones que tienen la capacidad de transportarnos a un momento especial. Esta es una de las muchas cosas que quiero compartir contigo.",
+"Can i just stay here spend the rest of my days here 🤍.",
 "Contigo he descubierto que la felicidad también está en las cosas sencillas: una conversación, un abrazo, una mirada o simplemente saber que estás ahí.",
 "Gracias por tu tiempo, por tus detalles, por escucharme y por todos esos momentos en los que me haces sentir querida.",
 "Hay fotografías que no necesitan demasiadas palabras, porque con solo mirarlas vuelvo a sentir lo bonito de aquel momento.",
@@ -726,7 +740,7 @@ const textos = [
 "Me encanta pensar en todos los momentos que hemos compartido. Cada uno tiene algo que lo hace único y especial.",
 "Dos personas, dos historias y un montón de momentos que poco a poco se van convirtiendo en algo nuestro.",
 "Me gusta saber que puedo compartir mis días contigo, hablar de cualquier cosa y disfrutar de tu compañía.",
-"Esta melodía me recuerda que hay personas que llegan a nuestra vida y hacen que todo tenga un significado diferente.",
+"Yo cada que mi hombre, el amor de mi vida, mi bebe chiquito, mi corazón de melón, me pregunta si de verdad lo quiero:",
 "Si pudiera guardar una sensación para siempre, sería la tranquilidad que siento cuando estoy entre tus brazos.",
 "Me encantas en tus días buenos, en tus días difíciles, cuando estás feliz y hasta cuando te pones un poquito dramático.",
 "Los momentos contigo tienen una manera especial de quedarse guardados en mi memoria.",
@@ -778,113 +792,48 @@ const textos = [
 "Y si pudiera pedir algo, sería que nos queden muchísimas páginas más por compartir."
 ];
 
-const frases = [
-"Porque tú eres una parte muy bonita de mi vida. ❤️",
-"Qué bonito fue coincidir contigo.",
-"Eres alguien muy especial para mí.",
-"Nunca dejes de sonreír. 💗",
-"Una melodía, dos corazones.",
-"Mi felicidad también tiene un poquito de ti.",
-"Gracias por formar parte de mi vida.",
-"Quiero muchos recuerdos más contigo.",
-"Un recuerdo que guardaré con cariño.",
-"Quiero repetir muchos momentos así.",
-"Siempre habrá algo que nos una.",
-"Me gusta tenerte en mi vida.",
-"Una canción que me recuerda a ti.",
-"Mi lugar favorito también puede ser contigo.",
-"Así, tal como eres. ❤️",
-"Contigo los días son diferentes.",
-"Me siento feliz de conocerte.",
-"Quiero seguir compartiendo días contigo.",
-"Elegirnos también es una forma de amar.",
-"Tú haces especiales mis momentos.",
-"Los detalles también dicen te quiero.",
-"Que siempre podamos encontrarnos.",
-"Volvería a elegir conocerte.",
-"Nuestra historia continúa.",
-"Una melodía que siempre será nuestra.",
-"Que vengan muchas cosas bonitas.",
-"Me alegra muchísimo tenerte.",
-"Esto apenas continúa.",
-"Un pedacito de nuestra historia.",
-"Siempre habrá más recuerdos.",
-"Siempre mereces cosas bonitas.",
-"Y quería que lo supieras. ❤️",
-"Nos faltan tantas cosas bonitas.",
-"Sigamos escribiendo nuestra historia.",
-"Cuidemos lo bonito que tenemos.",
-"Un instante para recordar.",
-"Me encanta que seas tú.",
-"Qué suerte la mía.",
-"Siempre hay algo nuevo que descubrir.",
-"Contigo todo es especial.",
-"Por muchos abrazos más.",
-"Quiero más momentos así.",
-"Gracias por cada recuerdo.",
-"Nuestro pequeño mundo.",
-"Que nunca falten las aventuras.",
-"Siempre tendrás un lugar especial.",
-"Lo mejor todavía está por venir.",
-"Quiero más fotografías contigo.",
-"Un cariño que se queda.",
-"Por todo lo que falta.",
-"Siempre de la mano.",
-"Una historia que sigue creciendo.",
-"Qué bonito es compartir contigo.",
-"Por muchas páginas más.",
-"Cada día cuenta.",
-"Lo bonito está por llegar.",
-"Con mucho cariño.",
-"Esto no es un adiós.",
-"Siempre habrá más capítulos.",
-"Te quiero muchísimo. ❤️"
-];
+const frases = [];
 
-// Construcción automática de las 60 páginas.
 const paginas = Array.from({length: 60}, (_, i) => ({
-  titulo: titulos[i],
-  texto: textos[i],
-  frase: frases[i],
+  titulo: titulos[i] || "",
+  texto: textos[i] || "",
+  frase: frases[i] || "",
   foto: i % 3 === 2 ? `imagenes/foto${i + 1}.jpg` : null
 }));
 
-/* ==========================================
-   VARIABLES
-========================================== */
+/* VARIABLES */
 
 let indice = 0;
 let abierto = false;
 let ocupado = false;
 
-/* ==========================================
-   CONTENIDO DE UNA PÁGINA
-========================================== */
+/* CONTENIDO DE UNA PÁGINA */
 
 function contenido(pagina, numero) {
 
   if (!pagina) return "";
 
-  // Página final: fotografía completa y texto encima.
   if (numero === 60) {
     return `
       <div class="ultima-pagina">
         <img
           src="${fotoFinal}"
           alt="Nuestro último recuerdo"
-          onerror="this.style.display='none';
-          this.parentElement.style.background='#526b91';"
+          onerror="this.style.display='none'; this.parentElement.style.background='#526b91';"
         >
 
         <div class="texto-final">
-          <h2>Nuestra historia continúa ❤️</h2>
+          <h2></h2>
           <p>
-            Este no es el final de nuestra historia.
-            Solamente es el final de estas 60 páginas.
-            Todavía quedan muchísimos capítulos por vivir,
-            fotografías por guardar y momentos por compartir.
+            Mil veces podemos no entendernos, podemos discutir y tener dias
+            dificiles, pero ¿qué haria yo sin ti, amor de mi vida? no quiero que por nuestras diferencias
+            dudes ni un segundo de cuanto te amo. Eres el unico hombre que quiero en mi vida, al que
+            quiero abrazar despues de un mal dia y con quien quiero compartir mis momentos mas bonitos. No necesito a
+            alguien mas, te quiero a ti. Y aunque a veces no sepamos como entendernos, mi corazon sigue
+            queriendo quedarse contigo. Ojala nunca olvides que, entre tantas personas en este mundo, yo te sigo
+            eligiendo a ti.
 
-            Te quiero muchísimo. 💗
+            Te Amo. 💗
           </p>
         </div>
       </div>
@@ -893,54 +842,84 @@ function contenido(pagina, numero) {
 
   let imagen = "";
 
-  // Las fotografías aparecen cada tres páginas.
   if (numero % 3 === 0) {
-
-    imagen = pagina.foto
-      ? `
-        <img
-          class="foto"
-          src="${pagina.foto}"
-          alt="Nuestro recuerdo"
-          onerror="this.outerHTML='<div class=\\'foto-vacia\\'>📷<br><br>Coloca aquí tu fotografía</div>'"
-        >
-      `
-      : `
-        <div class="foto-vacia">
-          <span style="font-size:24px">📷</span>
-          <br>
-          Coloca aquí tu fotografía
-        </div>
-      `;
+    imagen = `
+      <img
+        class="foto"
+        src="${pagina.foto}"
+        alt="Nuestro recuerdo"
+        onerror="this.outerHTML='<div class=\\'foto-vacia\\'>📷<br><br>Coloca aquí tu fotografía</div>'"
+      >
+    `;
   }
 
-  // Espacios de canciones.
   let musica = "";
 
   if (paginasCancion.includes(numero)) {
+    const cancion = canciones[numero];
+
+    const barras = Array.from({length: 39}, (_, i) =>
+      `<span style="height:${5 + ((i * 13 + 7) % 19)}px"></span>`
+    ).join("");
+
     musica = `
-      <a
-        class="cancion"
-        href="${canciones[numero]}"
-        target="_blank"
-        rel="noopener"
-      >
-        <span>♫</span>
-        Spotify
-      </a>
+      <div class="reproductor" data-reproductor="${numero}">
+        <div class="reproductor-cabecera">
+          <div class="reproductor-info">
+            <div class="reproductor-nombre">${cancion.nombre}</div>
+            <div class="reproductor-artista">${cancion.artista}</div>
+          </div>
+          <span class="reproductor-corazon">♥</span>
+        </div>
+
+        <div class="reproductor-onda" aria-hidden="true">${barras}</div>
+
+        <audio
+          id="audio-${numero}"
+          preload="metadata"
+          src="${cancion.archivo}"
+          onloadedmetadata="actualizarDuracion(${numero})"
+          ontimeupdate="actualizarProgreso(${numero})"
+          onended="terminoCancion(${numero})"
+        ></audio>
+
+        <div class="reproductor-tiempos">
+          <span id="tiempo-actual-${numero}">0:00</span>
+          <span id="tiempo-total-${numero}">0:00</span>
+        </div>
+
+        <input
+          class="reproductor-progreso"
+          id="progreso-${numero}"
+          type="range"
+          min="0"
+          max="100"
+          value="0"
+          aria-label="Avance de la canción"
+          oninput="buscarCancion(${numero}, this.value)"
+        >
+
+        <div class="reproductor-botones">
+          <button type="button" id="repetir-${numero}" aria-label="Repetir canción" onclick="alternarRepetir(${numero})">⟳</button>
+          <button type="button" aria-label="Retroceder 10 segundos" onclick="saltarCancion(${numero}, -10)">«</button>
+          <button type="button" class="reproductor-play" id="play-${numero}" aria-label="Reproducir" onclick="reproducirCancion(${numero})">▶</button>
+          <button type="button" aria-label="Avanzar 10 segundos" onclick="saltarCancion(${numero}, 10)">»</button>
+          <button type="button" id="silencio-${numero}" aria-label="Silenciar" onclick="silenciarCancion(${numero})">♪</button>
+        </div>
+      </div>
     `;
   }
 
   return `
     <div class="decoracion">♥</div>
 
-    <h2>${pagina.titulo}</h2>
+    ${pagina.titulo ? `<h2>${pagina.titulo}</h2>` : ""}
 
     ${imagen}
 
-    <p>${pagina.texto}</p>
+    ${pagina.texto ? `<p>${pagina.texto}</p>` : ""}
 
-    <p class="frase">${pagina.frase}</p>
+    ${pagina.frase ? `<p class="frase">${pagina.frase}</p>` : ""}
 
     ${musica}
 
@@ -948,9 +927,143 @@ function contenido(pagina, numero) {
   `;
 }
 
-/* ==========================================
-   CREAR DOBLE PÁGINA PANORÁMICA
-========================================== */
+/* REPRODUCTOR MP3 */
+
+function obtenerAudio(numero) {
+  return document.getElementById(`audio-${numero}`);
+}
+
+function formatoTiempo(segundos) {
+  if (!Number.isFinite(segundos)) return "0:00";
+
+  const minutos = Math.floor(segundos / 60);
+  const resto = Math.floor(segundos % 60);
+
+  return `${minutos}:${String(resto).padStart(2, "0")}`;
+}
+
+function detenerTodasLasCanciones() {
+  document.querySelectorAll(".reproductor audio").forEach(audio => {
+    audio.pause();
+
+    const numero = audio.id.replace("audio-", "");
+    const boton = document.getElementById(`play-${numero}`);
+
+    if (boton) {
+      boton.textContent = "▶";
+      boton.setAttribute("aria-label", "Reproducir");
+    }
+  });
+}
+
+function reproducirCancion(numero) {
+  const audio = obtenerAudio(numero);
+  const boton = document.getElementById(`play-${numero}`);
+
+  if (!audio || !boton) return;
+
+  document.querySelectorAll(".reproductor audio").forEach(otro => {
+    if (otro !== audio) otro.pause();
+  });
+
+  document.querySelectorAll(".reproductor-play").forEach(otroBoton => {
+    if (otroBoton !== boton) {
+      otroBoton.textContent = "▶";
+      otroBoton.setAttribute("aria-label", "Reproducir");
+    }
+  });
+
+  if (audio.paused) {
+    audio.play().then(() => {
+      boton.textContent = "Ⅱ";
+      boton.setAttribute("aria-label", "Pausar");
+    }).catch(() => {
+      alert("No se pudo reproducir la canción. Revisa que el archivo MP3 esté dentro de la carpeta musica y que el nombre coincida.");
+    });
+  } else {
+    audio.pause();
+    boton.textContent = "▶";
+    boton.setAttribute("aria-label", "Reproducir");
+  }
+}
+
+function actualizarDuracion(numero) {
+  const audio = obtenerAudio(numero);
+  const total = document.getElementById(`tiempo-total-${numero}`);
+
+  if (audio && total) {
+    total.textContent = formatoTiempo(audio.duration);
+  }
+}
+
+function actualizarProgreso(numero) {
+  const audio = obtenerAudio(numero);
+
+  if (!audio) return;
+
+  const actual = document.getElementById(`tiempo-actual-${numero}`);
+  const barra = document.getElementById(`progreso-${numero}`);
+
+  if (actual) {
+    actual.textContent = formatoTiempo(audio.currentTime);
+  }
+
+  if (barra) {
+    barra.value = audio.duration
+      ? (audio.currentTime / audio.duration) * 100
+      : 0;
+  }
+}
+
+function buscarCancion(numero, valor) {
+  const audio = obtenerAudio(numero);
+
+  if (audio && Number.isFinite(audio.duration)) {
+    audio.currentTime = (Number(valor) / 100) * audio.duration;
+  }
+}
+
+function saltarCancion(numero, segundos) {
+  const audio = obtenerAudio(numero);
+
+  if (audio && Number.isFinite(audio.duration)) {
+    audio.currentTime = Math.max(
+      0,
+      Math.min(audio.duration, audio.currentTime + segundos)
+    );
+  }
+}
+
+function alternarRepetir(numero) {
+  const audio = obtenerAudio(numero);
+  const boton = document.getElementById(`repetir-${numero}`);
+
+  if (!audio || !boton) return;
+
+  audio.loop = !audio.loop;
+  boton.classList.toggle("activo", audio.loop);
+}
+
+function silenciarCancion(numero) {
+  const audio = obtenerAudio(numero);
+  const boton = document.getElementById(`silencio-${numero}`);
+
+  if (!audio || !boton) return;
+
+  audio.muted = !audio.muted;
+  boton.classList.toggle("activo", audio.muted);
+}
+
+function terminoCancion(numero) {
+  const boton = document.getElementById(`play-${numero}`);
+
+  if (boton) {
+    boton.textContent = "▶";
+    boton.setAttribute("aria-label", "Reproducir");
+  }
+}
+
+/* DOBLE PÁGINA */
 
 function esDoble(numero) {
   return dobles.includes(numero);
@@ -966,8 +1079,6 @@ function mostrarDoble(numero) {
   izquierda.innerHTML = "";
   derecha.innerHTML = "";
 
-  // La imagen se coloca sobre TODO el libro abierto.
-  // Así ocupa la página izquierda y la derecha.
   document.querySelector(".doble-imagen")?.remove();
 
   const doble = document.createElement("div");
@@ -983,29 +1094,26 @@ function mostrarDoble(numero) {
     >
   `;
 
-  // IMPORTANTE: se agrega a .paginas, no a .pagina izquierda.
   document.querySelector(".paginas").appendChild(doble);
 }
 
-/* ==========================================
-   ACTUALIZAR LIBRO
-========================================== */
+/* ACTUALIZAR LIBRO */
 
 function actualizar() {
+
+  detenerTodasLasCanciones();
 
   const numero = indice + 1;
 
   const izquierda = document.getElementById("izquierda");
   const derecha = document.getElementById("derecha");
 
-  // Comprobar si es una doble página panorámica.
   if (esDoble(numero)) {
 
     mostrarDoble(numero);
 
   } else {
 
-    // Quitar la fotografía panorámica al salir de esas páginas.
     document.querySelector(".doble-imagen")?.remove();
 
     izquierda.innerHTML = contenido(paginas[indice], numero);
@@ -1014,11 +1122,12 @@ function actualizar() {
       paginas[indice + 1],
       numero + 1
     );
-
   }
 
   document.getElementById("contador").textContent =
-    `Páginas ${numero} - ${numero + 1} de 60`;
+    numero === 59
+      ? "Páginas 59 - 60 de 60"
+      : `Páginas ${numero} - ${numero + 1} de 60`;
 
   document.getElementById("anterior").disabled =
     indice === 0;
@@ -1027,9 +1136,7 @@ function actualizar() {
     indice >= 58;
 }
 
-/* ==========================================
-   ABRIR LIBRO
-========================================== */
+/* ABRIR LIBRO */
 
 function abrirLibro() {
 
@@ -1040,26 +1147,23 @@ function abrirLibro() {
   document.getElementById("libro").classList.add("abierto");
 
   actualizar();
-
 }
 
-/* ==========================================
-   PASAR PÁGINAS
-========================================== */
+/* PASAR PÁGINAS */
 
 function avanzar() {
 
   if (!abierto || ocupado || indice >= 58) return;
 
+  detenerTodasLasCanciones();
+
   ocupado = true;
 
   const hoja = document.getElementById("hoja");
 
-  // El frente es la página derecha actual.
   document.getElementById("frente").innerHTML =
     contenido(paginas[indice + 1], indice + 2);
 
-  // El reverso es la siguiente página izquierda.
   document.getElementById("atras").innerHTML =
     contenido(paginas[indice + 2], indice + 3);
 
@@ -1084,13 +1188,13 @@ function avanzar() {
   }, 900);
 }
 
-/* ==========================================
-   REGRESAR PÁGINAS
-========================================== */
+/* REGRESAR PÁGINAS */
 
 function retroceder() {
 
   if (!abierto || ocupado || indice <= 0) return;
+
+  detenerTodasLasCanciones();
 
   ocupado = true;
 
