@@ -10,56 +10,57 @@
 
 <style>
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
   min-height: 100vh;
-  background: #77738f;
+  min-height: 100svh;
+  background: #b9d4ee;
   font-family: 'Montserrat', sans-serif;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  padding: 20px 8px;
   overflow-x: hidden;
-  padding: 25px 10px;
 }
 
 .escena {
   width: 100%;
-  max-width: 1050px;
+  max-width: 1100px;
   text-align: center;
 }
 
 .titulo {
-  color: white;
   font-family: 'Playfair Display', serif;
-  font-size: 25px;
-  margin-bottom: 25px;
+  font-size: 27px;
+  color: #344c70;
+  margin-bottom: 22px;
 }
 
 /* LIBRO */
 
 .libro {
-  position: relative;
-  width: min(90vw, 850px);
-  height: min(65vw, 560px);
-  min-height: 360px;
+  width: min(94vw, 920px);
+  height: min(64vw, 590px);
+  min-height: 400px;
   margin: auto;
-  perspective: 2000px;
+  position: relative;
+  perspective: 2200px;
 }
 
-/* PORTADA NEGRA */
+/* PORTADA */
 
 .portada {
   position: absolute;
   inset: 0;
   z-index: 100;
   background: #292728;
-  border-radius: 5px 22px 22px 5px;
-  box-shadow: 12px 15px 25px #25233a80,
-              inset 8px 0 8px #111;
+  border-radius: 5px 23px 23px 5px;
+  box-shadow: 12px 15px 30px #28365055,
+              inset 9px 0 9px #111;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -73,19 +74,19 @@ body {
 .portada::before {
   content: "";
   position: absolute;
-  left: 18px;
   top: 0;
   bottom: 0;
-  width: 40px;
-  background: linear-gradient(90deg, #111, #333, #191919);
+  left: 17px;
+  width: 42px;
+  background: linear-gradient(90deg,#111,#393939,#191919);
   box-shadow: 4px 0 8px #0005;
 }
 
 .portada::after {
   content: "";
   position: absolute;
-  right: 0;
   top: 0;
+  right: 0;
   bottom: 0;
   width: 13px;
   background: #eee;
@@ -95,35 +96,35 @@ body {
 .portada-contenido {
   position: relative;
   z-index: 2;
-  padding: 35px;
+  padding: 30px;
   margin-left: 35px;
 }
 
 .portada h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(30px, 6vw, 55px);
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(32px,6vw,60px);
   font-weight: 500;
 }
 
 .portada p {
-  margin-top: 20px;
-  font-size: 14px;
+  font-size: 12px;
   letter-spacing: 3px;
+  margin-top: 18px;
 }
 
 .portada .corazon {
-  font-size: 40px;
+  font-size: 42px;
   margin-top: 25px;
 }
 
 .abrir {
-  margin-top: 35px;
   display: inline-block;
-  border: 1px solid #fff8;
+  border: 1px solid #ffffff88;
   padding: 12px 25px;
   border-radius: 30px;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 2px;
+  margin-top: 30px;
 }
 
 .libro.abierto .portada {
@@ -138,109 +139,214 @@ body {
   position: absolute;
   inset: 0;
   display: flex;
-  background: #e5e8ed;
-  border-radius: 14px;
-  box-shadow: 0 15px 30px #24223870;
   overflow: hidden;
+  background: #e4eaf3;
+  border-radius: 13px;
+  box-shadow: 0 15px 30px #28365055;
 }
 
 .pagina {
   position: relative;
   width: 50%;
   height: 100%;
-  padding: clamp(15px, 4vw, 42px);
-  background: #e1e6ee;
-  color: #292b35;
+  padding: clamp(15px,3.5vw,40px);
+  background: #e0e8f2;
+  color: #252b38;
   text-align: left;
-  overflow-y: auto;
-  scrollbar-width: none;
-}
-
-.pagina::-webkit-scrollbar,
-.hoja-cara::-webkit-scrollbar {
-  display: none;
+  overflow: hidden;
 }
 
 .pagina.izquierda {
-  border-right: 1px solid #c0c5ce;
-  box-shadow: inset -8px 0 12px #00000008;
+  border-right: 1px solid #c0cad9;
+  box-shadow: inset -9px 0 12px #00000008;
 }
 
 .pagina.derecha {
   background: #fff;
-  box-shadow: inset 8px 0 12px #00000008;
+  box-shadow: inset 9px 0 12px #00000008;
 }
 
 .decoracion {
   text-align: center;
-  font-size: 23px;
-  color: #d34d6a;
-  margin: 10px 0 25px;
+  color: #d35c83;
+  font-size: 22px;
+  margin: 7px 0 20px;
 }
 
 .pagina h2,
 .hoja-cara h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(19px, 3vw, 30px);
-  margin-bottom: 20px;
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(18px,2.8vw,29px);
   line-height: 1.3;
   text-align: center;
+  margin-bottom: 17px;
 }
 
 .pagina p,
 .hoja-cara p {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(15px, 2.2vw, 22px);
-  line-height: 1.55;
-  margin-bottom: 14px;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(15px,2vw,21px);
+  line-height: 1.5;
+  margin-bottom: 12px;
   white-space: pre-line;
 }
 
 .frase {
-  font-weight: 500;
-  font-style: italic;
   text-align: center;
+  font-style: italic;
   margin-top: 20px;
 }
 
 .numero {
   position: absolute;
-  bottom: 12px;
+  bottom: 11px;
   left: 0;
   right: 0;
   text-align: center;
+  color: #9299a6;
   font-size: 10px;
-  color: #888;
 }
 
-/* ESPACIO PARA FOTOGRAFÍAS */
+/* FOTOGRAFÍAS CADA 3 PÁGINAS */
 
 .foto {
   display: block;
   width: 100%;
-  height: 190px;
+  height: 180px;
   object-fit: cover;
   border-radius: 8px;
-  margin: 15px auto;
+  margin: 13px auto;
 }
 
 .foto-vacia {
   width: 100%;
-  height: 190px;
-  border: 2px dashed #c8a7b2;
+  height: 180px;
+  margin: 13px auto;
+  background: #f2f5fa;
+  border: 2px dashed #a8bfdc;
   border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #7891b1;
+  font-size: 12px;
+}
+
+/* CANCIÓN */
+
+.cancion {
+  position: absolute;
+  right: 13px;
+  bottom: 29px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #edf7f0;
+  color: #247b49;
+  border: 1px solid #c5e3d0;
+  border-radius: 20px;
+  padding: 6px 9px;
+  font-size: 9px;
+  text-decoration: none;
+  z-index: 4;
+}
+
+.cancion span {
+  font-size: 14px;
+}
+
+/* DOBLE PÁGINA CON FOTOGRAFÍA */
+
+.doble-imagen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #e7eaf1;
+}
+
+.doble-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.doble-imagen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 22px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    #00000018,
+    #ffffff20,
+    #00000020
+  );
+  pointer-events: none;
+}
+
+.doble-error {
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
-  color: #a16d7d;
-  text-align: center;
-  font-size: 12px;
-  margin: 20px 0;
-  background: #f9f1f4;
+  color: #7188a7;
+  font-family: 'Playfair Display',serif;
+  font-size: 20px;
+  background: #e1eaf6;
 }
 
-/* HOJA ANIMADA */
+/* ÚLTIMA PÁGINA */
+
+.ultima-pagina {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #27344b;
+}
+
+.ultima-pagina img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.texto-final {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  color: white;
+  background: linear-gradient(
+    to bottom,
+    #00000010,
+    #00000065
+  );
+}
+
+.texto-final h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(19px,3vw,35px);
+  margin-bottom: 15px;
+}
+
+.texto-final p {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(14px,2vw,21px);
+  line-height: 1.4;
+}
+
+/* ANIMACIÓN DE PASAR HOJAS */
 
 .hoja-animada {
   position: absolute;
@@ -262,26 +368,22 @@ body {
 .hoja-cara {
   position: absolute;
   inset: 0;
-  padding: clamp(15px, 4vw, 42px);
+  padding: clamp(15px,3.5vw,40px);
+  background: white;
+  color: #252b38;
+  overflow: hidden;
   backface-visibility: hidden;
-  background: #fff;
-  color: #292b35;
-  overflow-y: auto;
   text-align: left;
 }
 
 .hoja-cara.atras {
   transform: rotateY(180deg);
-  background: #e1e6ee;
+  background: #e0e8f2;
 }
 
 @keyframes pasar {
-  from {
-    transform: rotateY(0deg);
-  }
-  to {
-    transform: rotateY(-180deg);
-  }
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-180deg); }
 }
 
 /* CONTROLES */
@@ -290,51 +392,48 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 15px;
-  margin-top: 28px;
   flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 24px;
 }
 
 .controles button {
-  background: #302d40;
-  color: white;
   border: none;
-  border-radius: 30px;
-  padding: 12px 24px;
+  background: #344d70;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 25px;
   cursor: pointer;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
-  transition: .2s;
+  font-family: 'Montserrat',sans-serif;
+  font-size: 12px;
 }
 
 .controles button:hover {
-  background: #b04e70;
-  transform: scale(1.04);
+  background: #607fa8;
 }
 
 .controles button:disabled {
   opacity: .4;
   cursor: not-allowed;
-  transform: none;
 }
 
 #contador {
-  color: white;
-  font-size: 13px;
+  color: #344d70;
+  font-size: 12px;
 }
 
 .instruccion {
-  color: #f4edf7;
+  margin-top: 13px;
   font-size: 11px;
-  margin-top: 15px;
+  color: #49678c;
 }
 
-/* DISEÑO PARA CELULAR */
+/* RESPONSIVE CELULAR */
 
 @media(max-width:600px) {
 
   body {
-    padding: 15px 4px;
+    padding: 12px 3px;
     min-height: 100svh;
   }
 
@@ -344,96 +443,106 @@ body {
 
   .titulo {
     font-size: 21px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
   .libro {
-    width: 96vw;
-    height: 125vw;
+    width: 97vw;
+    height: 128vw;
     min-height: 410px;
-    max-height: 590px;
+    max-height: 580px;
   }
 
   .pagina,
   .hoja-cara {
-    padding: 14px 10px 35px;
+    padding: 13px 9px 34px;
   }
 
   .pagina h2,
   .hoja-cara h2 {
-    font-size: clamp(16px, 4vw, 21px);
-    margin-bottom: 13px;
+    font-size: clamp(15px,4vw,20px);
+    margin-bottom: 12px;
   }
 
   .pagina p,
   .hoja-cara p {
-    font-size: clamp(13px, 3.3vw, 16px);
+    font-size: clamp(12px,3.2vw,16px);
     line-height: 1.4;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
   }
 
   .decoracion {
-    font-size: 18px;
-    margin: 5px 0 15px;
+    font-size: 17px;
+    margin: 4px 0 13px;
   }
 
-  .foto {
-    height: 32vw;
-    min-height: 110px;
-    max-height: 165px;
-    margin: 12px auto;
-  }
-
+  .foto,
   .foto-vacia {
-    height: 32vw;
-    min-height: 110px;
-    max-height: 165px;
-    margin: 12px 0;
-    font-size: 11px;
+    height: 31vw;
+    min-height: 105px;
+    max-height: 155px;
+    margin: 10px auto;
+  }
+
+  .cancion {
+    right: 5px;
+    bottom: 27px;
+    padding: 5px 6px;
+    font-size: 7px;
+    gap: 3px;
+  }
+
+  .cancion span {
+    font-size: 12px;
+  }
+
+  .numero {
+    font-size: 8px;
+    bottom: 8px;
   }
 
   .controles {
-    gap: 9px;
-    margin-top: 20px;
+    gap: 8px;
+    margin-top: 18px;
   }
 
   .controles button {
-    padding: 11px 14px;
-    font-size: 11px;
+    padding: 10px 13px;
+    font-size: 10px;
   }
 
   #contador {
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .instruccion {
-    font-size: 10px;
+    font-size: 9px;
+  }
+
+  .portada h1 {
+    font-size: 36px;
+  }
+
+  .portada p {
+    font-size: 9px;
   }
 
   .portada-contenido {
     padding: 15px;
     margin-left: 30px;
   }
-
-  .portada h1 {
-    font-size: 35px;
-  }
-
-  .portada p {
-    font-size: 10px;
-  }
 }
 
 @media(max-width:360px) {
   .libro {
-    height: 135vw;
+    height: 138vw;
     min-height: 390px;
   }
 
   .pagina,
   .hoja-cara {
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-left: 7px;
+    padding-right: 7px;
   }
 
   .pagina p,
@@ -448,24 +557,22 @@ body {
 
 <div class="escena">
 
-  <div class="titulo">Un pequeño libro para ti ❤️</div>
+  <div class="titulo">Un pequeño libro para ti 💙</div>
 
   <div class="libro" id="libro">
 
     <!-- PORTADA -->
 
     <div class="portada" id="portada" onclick="abrirLibro()">
-
       <div class="portada-contenido">
         <h1>Para ti ❤️</h1>
         <p>UN LIBRO HECHO CON AMOR</p>
         <div class="corazon">💗</div>
         <div class="abrir">ABRIR LIBRO</div>
       </div>
-
     </div>
 
-    <!-- LIBRO ABIERTO -->
+    <!-- PÁGINAS ABIERTAS -->
 
     <div class="paginas">
 
@@ -474,21 +581,16 @@ body {
       <div class="pagina derecha" id="derecha"></div>
 
       <div class="hoja-animada" id="hoja">
-
         <div class="hoja-cara" id="frente"></div>
-
         <div class="hoja-cara atras" id="atras"></div>
-
       </div>
 
     </div>
-
   </div>
 
   <!-- BOTONES -->
 
   <div class="controles">
-
     <button id="anterior" onclick="retroceder()" disabled>
       ← Anterior
     </button>
@@ -498,273 +600,332 @@ body {
     <button id="siguiente" onclick="avanzar()" disabled>
       Siguiente →
     </button>
-
   </div>
 
   <div class="instruccion">
-    💗 Utiliza los botones para pasar las páginas.
+    💙 Utiliza los botones para pasar las páginas.
   </div>
 
 </div>
 
 <script>
 
-/* ========================================
-   CONTENIDO DE LAS 30 PÁGINAS
-======================================== */
+/* ==========================================
+   CONFIGURACIÓN
+========================================== */
 
-const paginas = [
+// Páginas que forman una fotografía panorámica.
+const dobles = [9, 19, 29, 39, 49];
 
-{
-titulo: "Un poquito de nosotros",
-texto: "Este pequeño libro está hecho especialmente para ti. Quiero guardar aquí algunos pensamientos, recuerdos y sentimientos que hacen que nuestra historia sea tan especial.",
-frase: "Porque tú eres una parte muy bonita de mi vida. ❤️"
-},
+// Páginas que llevan un espacio para canción.
+const paginasCancion = [5, 13, 25, 32, 47, 55];
 
-{
-titulo: "Todo comenzó",
-texto: "Hay momentos que parecen pequeños cuando suceden, pero con el tiempo se convierten en recuerdos enormes. Así comenzó nuestra historia, sin saber todo lo bonito que vendría después.",
-frase: "Y qué bonito fue coincidir contigo."
-},
+// Enlaces de canciones. Sustituye cada URL por tu enlace.
+const canciones = {
+  5: "https://open.spotify.com/",
+  13: "https://open.spotify.com/",
+  25: "https://open.spotify.com/",
+  32: "https://open.spotify.com/",
+  47: "https://open.spotify.com/",
+  55: "https://open.spotify.com/"
+};
 
-{
-titulo: "Mi persona favorita",
-texto: "Entre tantas personas en el mundo, tuve la suerte de encontrarte. Me encanta poder compartir contigo mis días, mis pensamientos y hasta mis tonterías.",
-frase: "Eres alguien muy especial para mí."
-},
+// Fotografías de doble página.
+const fotosDobles = {
+  9: "imagenes/doble9.jpg",
+  19: "imagenes/doble19.jpg",
+  29: "imagenes/doble29.jpg",
+  39: "imagenes/doble39.jpg",
+  49: "imagenes/doble49.jpg"
+};
 
-{
-titulo: "Una sonrisa",
-texto: "Me gusta cuando sonríes, cuando haces bromas y cuando consigues que un día cualquiera se convierta en uno de mis favoritos.",
-frase: "Nunca dejes de sonreír. 💗"
-},
+// Fotografía de la última página.
+const fotoFinal = "imagenes/final.jpg";
 
-{
-titulo: "Nuestro recuerdo",
-texto: "Aquí quiero guardar uno de nuestros momentos favoritos. Cada fotografía guarda una historia que siempre quiero recordar.",
-frase: "Un recuerdo que guardaré con cariño."
-},
+/* ==========================================
+   CONTENIDO DE LAS 60 PÁGINAS
+========================================== */
 
-{
-titulo: "Lo que me haces sentir",
-texto: "Contigo he descubierto que la felicidad también está en las cosas sencillas: una conversación, un abrazo, una mirada o simplemente saber que estás ahí.",
-frase: "Mi felicidad también tiene un poquito de ti."
-},
-
-{
-titulo: "Gracias",
-texto: "Gracias por tu tiempo, por tus detalles, por escucharme y por todos esos momentos en los que me haces sentir querida. Aprecio mucho cada cosa que haces.",
-frase: "Gracias por formar parte de mi vida."
-},
-
-{
-titulo: "Una fotografía",
-texto: "Hay fotografías que no necesitan demasiadas palabras, porque con solo mirarlas vuelvo a sentir lo bonito de aquel momento.",
-frase: "Quiero muchos recuerdos más contigo."
-},
-
-{
-titulo: "Tus abrazos",
-texto: "Si pudiera guardar una sensación para siempre, sería la tranquilidad que siento cuando estoy entre tus brazos. Hay abrazos que hacen que todo esté bien.",
-frase: "Mi lugar favorito también puede ser contigo."
-},
-
-{
-titulo: "Me encantas",
-texto: "Me encantas en tus días buenos, en tus días difíciles, cuando estás feliz y hasta cuando te pones un poquito dramático. Me gusta conocerte en todas tus versiones.",
-frase: "Así, tal como eres. ❤️"
-},
-
-{
-titulo: "Nuestra canción",
-texto: "Hay canciones que se convierten en recuerdos porque nos hacen pensar inmediatamente en alguien. Esta canción siempre me hará pensar en ti.",
-frase: "Una melodía, dos corazones."
-},
-
-{
-titulo: "Un momento especial",
-texto: "Este espacio es para guardar ese momento que quisiera volver a vivir una y otra vez.",
-frase: "Ojalá pudiéramos repetirlo."
-},
-
-{
-titulo: "Lo que admiro de ti",
-texto: "Admiro muchas cosas de ti, tu manera de ser, tus esfuerzos, tus detalles y todas esas pequeñas cosas que quizá tú no notas, pero que para mí significan mucho.",
-frase: "Me siento feliz de conocerte."
-},
-
-{
-titulo: "Mis días contigo",
-texto: "No todos los días tienen que ser perfectos. Lo bonito es saber que podemos compartir días buenos y días complicados, aprender y seguir creando recuerdos.",
-frase: "Quiero seguir compartiendo días contigo."
-},
-
-{
-titulo: "Una promesa",
-texto: "No prometo que todo será perfecto, pero sí quiero seguir poniendo cariño, paciencia y esfuerzo en lo que estamos construyendo. Quiero que nunca falten las ganas de cuidarnos.",
-frase: "Elegirnos también es una forma de amar."
-},
-
-{
-titulo: "Nuestro mundo",
-texto: "A veces basta con estar juntos para que cualquier lugar se vuelva especial. No importa tanto dónde estemos, sino con quién compartimos ese instante.",
-frase: "Tú haces especiales mis momentos."
-},
-
-{
-titulo: "Pequeños detalles",
-texto: "Me gustan tus mensajes, tus sorpresas, tus ocurrencias y esas cosas que haces sin imaginar cuánto pueden alegrarme el día.",
-frase: "Los detalles también dicen te quiero."
-},
-
-{
-titulo: "Mi lugar seguro",
-texto: "Quiero que siempre podamos hablar con confianza, escucharnos y sentir que podemos ser nosotros mismos. Que nunca nos falte la comprensión.",
-frase: "Que siempre podamos encontrarnos."
-},
-
-{
-titulo: "Si pudiera elegir",
-texto: "Si pudiera volver al principio y conocer todo lo que hemos vivido, volvería a darme la oportunidad de conocerte y descubrir nuestra historia.",
-frase: "Volvería a elegir conocerte."
-},
-
-{
-titulo: "Un recuerdo más",
-texto: "Otra página, otra fotografía y otro pedacito de nuestra historia. Quiero que este libro se llene de momentos que nos hagan sonreír.",
-frase: "Nuestra historia continúa."
-},
-
-{
-titulo: "Lo que deseo",
-texto: "Deseo que sigamos creciendo, que cumplamos nuestros sueños, que celebremos nuestros logros y que podamos acompañarnos en cada nueva etapa.",
-frase: "Que vengan muchas cosas bonitas."
-},
-
-{
-titulo: "Gracias por existir",
-texto: "Quizá no siempre encuentre las palabras exactas para explicarte lo importante que eres para mí, pero quiero que nunca dudes del cariño que te tengo.",
-frase: "Me alegra muchísimo tenerte."
-},
-
-{
-titulo: "Un futuro juntos",
-texto: "Todavía quedan muchísimos lugares por conocer, fotografías por tomar, canciones por dedicar y recuerdos por crear. Me emociona pensar en todas las páginas que todavía nos faltan.",
-frase: "Esto apenas continúa."
-},
-
-{
-titulo: "Mi fotografía favorita",
-texto: "Aquí va otro recuerdo de esos que quisiera conservar para siempre. Porque cada momento contigo merece un lugar especial.",
-frase: "Un pedacito de nuestra historia."
-},
-
-{
-titulo: "Nunca olvides",
-texto: "Nunca olvides lo mucho que vales, lo especial que eres y lo importante que puedes llegar a ser para las personas que te quieren.",
-frase: "Siempre mereces cosas bonitas."
-},
-
-{
-titulo: "Te quiero",
-texto: "Te quiero por lo que eres, por lo que compartimos y por todas esas cosas que hacen que nuestra historia sea solamente nuestra.",
-frase: "Y quería que lo supieras. ❤️"
-},
-
-{
-titulo: "Más recuerdos",
-texto: "Quiero llenar muchas más páginas con viajes, aventuras, risas, abrazos y fotografías. Todavía tenemos muchísimas historias por escribir.",
-frase: "Nos faltan tantas cosas bonitas."
-},
-
-{
-titulo: "Mi deseo para nosotros",
-texto: "Que nunca perdamos la ilusión de sorprendernos, de dedicarnos tiempo y de demostrar que nos importamos. Que siempre exista amor, respeto y comunicación.",
-frase: "Cuidemos lo bonito que tenemos."
-},
-
-{
-titulo: "Llegamos al final...",
-texto: "Si llegaste hasta aquí, quiero que sepas que cada palabra de este pequeño libro fue pensada con mucho cariño. No es solamente un libro, es una manera de regalarte un pedacito de lo que siento.",
-frase: "Gracias por leerme. 💗"
-},
-
-{
-titulo: "Nuestra historia continúa ❤️",
-texto: "Este no es el final de nuestra historia. Solamente es el final de estas 30 páginas. Todavía quedan muchísimos capítulos por vivir, fotografías por guardar y momentos por compartir.",
-frase: "Te quiero muchísimo. Con amor, siempre. ❤️"
-}
-
+const titulos = [
+"Un poquito de nosotros",
+"Todo comenzó",
+"Mi persona favorita",
+"Una sonrisa",
+"Una canción para ti",
+"Lo que me haces sentir",
+"Gracias",
+"Una fotografía",
+"Un recuerdo inolvidable",
+"Nuestro momento favorito",
+"Dos corazones",
+"Contigo",
+"Melodías de amor",
+"Tus abrazos",
+"Me encantas",
+"Mi felicidad",
+"Lo que admiro de ti",
+"Mis días contigo",
+"Una promesa",
+"Nuestro mundo",
+"Pequeños detalles",
+"Mi lugar seguro",
+"Si pudiera elegir",
+"Un recuerdo más",
+"Nuestra canción",
+"Lo que deseo",
+"Gracias por existir",
+"Un futuro juntos",
+"Mi fotografía favorita",
+"Un pedacito de nosotros",
+"Nunca olvides",
+"Te quiero",
+"Más recuerdos",
+"Nuestro camino",
+"Mi deseo para nosotros",
+"Momentos únicos",
+"Mi persona especial",
+"Lo bonito de coincidir",
+"Siempre tú",
+"Una historia bonita",
+"Mi mejor casualidad",
+"Un abrazo eterno",
+"Todo lo que compartimos",
+"Nuestro pequeño universo",
+"Una aventura más",
+"Mi razón para sonreír",
+"Lo que viene después",
+"Nuestro recuerdo favorito",
+"Un amor bonito",
+"Siempre en mi corazón",
+"Mi sueño contigo",
+"Lo que falta por vivir",
+"Una historia sin final",
+"Mi lugar favorito",
+"Por muchos momentos más",
+"Un día a la vez",
+"Mi deseo más bonito",
+"Gracias por cada instante",
+"El comienzo de más capítulos",
+"Nuestro para siempre",
+"Nuestra historia continúa"
 ];
 
-/* ========================================
-   CONFIGURACIÓN DE FOTOGRAFÍAS
-======================================== */
+const textos = [
+"Este pequeño libro está hecho especialmente para ti. Quiero guardar aquí algunos pensamientos, recuerdos y sentimientos que hacen que nuestra historia sea tan especial.",
+"Hay momentos que parecen pequeños cuando suceden, pero con el tiempo se convierten en recuerdos enormes. Así comenzó nuestra historia, sin saber todo lo bonito que vendría después.",
+"Entre tantas personas en el mundo, tuve la suerte de encontrarte. Me encanta poder compartir contigo mis días, mis pensamientos y hasta mis tonterías.",
+"Me gusta cuando sonríes, cuando haces bromas y cuando consigues que un día cualquiera se convierta en uno de mis favoritos.",
+"Hay canciones que tienen la capacidad de transportarnos a un momento especial. Esta es una de las muchas cosas que quiero compartir contigo.",
+"Contigo he descubierto que la felicidad también está en las cosas sencillas: una conversación, un abrazo, una mirada o simplemente saber que estás ahí.",
+"Gracias por tu tiempo, por tus detalles, por escucharme y por todos esos momentos en los que me haces sentir querida.",
+"Hay fotografías que no necesitan demasiadas palabras, porque con solo mirarlas vuelvo a sentir lo bonito de aquel momento.",
+"Quiero guardar cada instante que vivimos, porque incluso los momentos más sencillos pueden convertirse en mis recuerdos favoritos.",
+"Me encanta pensar en todos los momentos que hemos compartido. Cada uno tiene algo que lo hace único y especial.",
+"Dos personas, dos historias y un montón de momentos que poco a poco se van convirtiendo en algo nuestro.",
+"Me gusta saber que puedo compartir mis días contigo, hablar de cualquier cosa y disfrutar de tu compañía.",
+"Esta melodía me recuerda que hay personas que llegan a nuestra vida y hacen que todo tenga un significado diferente.",
+"Si pudiera guardar una sensación para siempre, sería la tranquilidad que siento cuando estoy entre tus brazos.",
+"Me encantas en tus días buenos, en tus días difíciles, cuando estás feliz y hasta cuando te pones un poquito dramático.",
+"Los momentos contigo tienen una manera especial de quedarse guardados en mi memoria.",
+"Admiro muchas cosas de ti, tu manera de ser, tus esfuerzos, tus detalles y todas esas pequeñas cosas que quizá tú no notas.",
+"No todos los días tienen que ser perfectos. Lo bonito es saber que podemos compartir días buenos y días complicados.",
+"No prometo que todo será perfecto, pero sí quiero seguir poniendo cariño, paciencia y esfuerzo en lo que estamos construyendo.",
+"A veces basta con estar juntos para que cualquier lugar se vuelva especial. No importa tanto dónde estemos, sino con quién.",
+"Me gustan tus mensajes, tus sorpresas, tus ocurrencias y esas cosas que haces sin imaginar cuánto pueden alegrarme el día.",
+"Quiero que siempre podamos hablar con confianza, escucharnos y sentir que podemos ser nosotros mismos.",
+"Si pudiera volver al principio y conocer todo lo que hemos vivido, volvería a darme la oportunidad de conocerte.",
+"Otra página, otra fotografía y otro pedacito de nuestra historia. Quiero que este libro se llene de momentos que nos hagan sonreír.",
+"Hay canciones que se convierten en recuerdos porque nos hacen pensar inmediatamente en alguien.",
+"Deseo que sigamos creciendo, que cumplamos nuestros sueños y que podamos acompañarnos en cada nueva etapa.",
+"Quizá no siempre encuentre las palabras exactas para explicarte lo importante que eres para mí.",
+"Todavía quedan muchísimos lugares por conocer, fotografías por tomar, canciones por dedicar y recuerdos por crear.",
+"Cada fotografía guarda una historia y cada historia tiene un lugar especial en mi corazón.",
+"Quiero que siempre tengamos recuerdos que nos hagan sonreír, incluso cuando pasen muchos años.",
+"Nunca olvides lo mucho que vales, lo especial que eres y lo importante que puedes llegar a ser.",
+"Te quiero por lo que eres, por lo que compartimos y por todas esas cosas que hacen que nuestra historia sea solamente nuestra.",
+"Quiero llenar muchas más páginas con viajes, aventuras, risas, abrazos y fotografías.",
+"Me gusta imaginar todas las cosas que todavía podemos vivir y los momentos que nos esperan.",
+"Que nunca perdamos la ilusión de sorprendernos, de dedicarnos tiempo y de demostrar que nos importamos.",
+"Cada momento tiene algo que enseñarnos y cada recuerdo es una pequeña parte de nuestra historia.",
+"Me siento afortunada de poder conocerte un poquito más cada día.",
+"Qué bonito es coincidir con alguien y descubrir que puede convertirse en una persona tan importante.",
+"Me gusta saber que hay alguien con quien puedo compartir mis alegrías y también mis días difíciles.",
+"Hay personas que se vuelven especiales sin darse cuenta. Tú eres una de ellas.",
+"Me gusta nuestra historia, con sus momentos divertidos, sus aprendizajes y todos sus pequeños detalles.",
+"Quiero seguir descubriendo cosas nuevas de ti y seguir creando recuerdos que nos hagan felices.",
+"Un abrazo tuyo puede convertir un día complicado en uno mucho más bonito.",
+"Todo lo que compartimos tiene un valor especial para mí.",
+"Me gusta pensar que hemos creado nuestro propio universo lleno de recuerdos y pequeñas costumbres.",
+"Quiero que sigamos viviendo aventuras y encontrando motivos para sonreír.",
+"Siempre habrá algo bonito que recordar de cada etapa que compartimos.",
+"Gracias por todas las veces que has conseguido alegrarme el día sin siquiera darte cuenta.",
+"Lo mejor de nuestra historia es que todavía quedan muchas páginas por escribir.",
+"Quiero conservar esos pequeños momentos que hacen que nuestra historia sea diferente a todas.",
+"Hay sentimientos que no necesitan grandes discursos, solamente sinceridad y cariño.",
+"Me emociona pensar en todo lo que todavía nos queda por vivir.",
+"Quiero que sigamos construyendo algo bonito, con respeto, confianza y muchas ganas.",
+"Esta historia no necesita ser perfecta, solamente necesita ser nuestra.",
+"Qué bonito es encontrar un lugar donde uno puede sentirse querido y escuchado.",
+"Quiero seguir compartiendo contigo momentos que algún día recordemos con una sonrisa.",
+"Cada día es una nueva oportunidad para crear un recuerdo bonito.",
+"Me gusta pensar que todavía nos esperan muchísimas sorpresas.",
+"Gracias por cada instante, cada detalle y cada sonrisa compartida.",
+"Este libro termina, pero todavía tenemos muchísimas historias por escribir.",
+"Quiero que siempre recuerdes que ocupas un lugar muy especial en mi corazón.",
+"Y si pudiera pedir algo, sería que nos queden muchísimas páginas más por compartir."
+];
 
-/*
-Las páginas pares tienen un espacio para foto.
+const frases = [
+"Porque tú eres una parte muy bonita de mi vida. ❤️",
+"Qué bonito fue coincidir contigo.",
+"Eres alguien muy especial para mí.",
+"Nunca dejes de sonreír. 💗",
+"Una melodía, dos corazones.",
+"Mi felicidad también tiene un poquito de ti.",
+"Gracias por formar parte de mi vida.",
+"Quiero muchos recuerdos más contigo.",
+"Un recuerdo que guardaré con cariño.",
+"Quiero repetir muchos momentos así.",
+"Siempre habrá algo que nos una.",
+"Me gusta tenerte en mi vida.",
+"Una canción que me recuerda a ti.",
+"Mi lugar favorito también puede ser contigo.",
+"Así, tal como eres. ❤️",
+"Contigo los días son diferentes.",
+"Me siento feliz de conocerte.",
+"Quiero seguir compartiendo días contigo.",
+"Elegirnos también es una forma de amar.",
+"Tú haces especiales mis momentos.",
+"Los detalles también dicen te quiero.",
+"Que siempre podamos encontrarnos.",
+"Volvería a elegir conocerte.",
+"Nuestra historia continúa.",
+"Una melodía que siempre será nuestra.",
+"Que vengan muchas cosas bonitas.",
+"Me alegra muchísimo tenerte.",
+"Esto apenas continúa.",
+"Un pedacito de nuestra historia.",
+"Siempre habrá más recuerdos.",
+"Siempre mereces cosas bonitas.",
+"Y quería que lo supieras. ❤️",
+"Nos faltan tantas cosas bonitas.",
+"Sigamos escribiendo nuestra historia.",
+"Cuidemos lo bonito que tenemos.",
+"Un instante para recordar.",
+"Me encanta que seas tú.",
+"Qué suerte la mía.",
+"Siempre hay algo nuevo que descubrir.",
+"Contigo todo es especial.",
+"Por muchos abrazos más.",
+"Quiero más momentos así.",
+"Gracias por cada recuerdo.",
+"Nuestro pequeño mundo.",
+"Que nunca falten las aventuras.",
+"Siempre tendrás un lugar especial.",
+"Lo mejor todavía está por venir.",
+"Quiero más fotografías contigo.",
+"Un cariño que se queda.",
+"Por todo lo que falta.",
+"Siempre de la mano.",
+"Una historia que sigue creciendo.",
+"Qué bonito es compartir contigo.",
+"Por muchas páginas más.",
+"Cada día cuenta.",
+"Lo bonito está por llegar.",
+"Con mucho cariño.",
+"Esto no es un adiós.",
+"Siempre habrá más capítulos.",
+"Te quiero muchísimo. ❤️"
+];
 
-Para colocar una imagen, agrega la propiedad
-foto dentro del objeto correspondiente.
+// Construcción automática de las 60 páginas.
+const paginas = Array.from({length: 60}, (_, i) => ({
+  titulo: titulos[i],
+  texto: textos[i],
+  frase: frases[i],
+  foto: i % 3 === 2 ? `imagenes/foto${i + 1}.jpg` : null
+}));
 
-Ejemplo para la página 2:
-
-foto: "imagenes/foto2.jpg",
-
-Puedes usar JPG, PNG o WEBP.
-*/
-
-/* ========================================
+/* ==========================================
    VARIABLES
-======================================== */
+========================================== */
 
 let indice = 0;
 let abierto = false;
 let ocupado = false;
 
-/* ========================================
-   CREAR CONTENIDO
-======================================== */
+/* ==========================================
+   CONTENIDO DE UNA PÁGINA
+========================================== */
 
 function contenido(pagina, numero) {
 
   if (!pagina) return "";
 
+  // Página final: fotografía completa y texto encima.
+  if (numero === 60) {
+    return `
+      <div class="ultima-pagina">
+        <img
+          src="${fotoFinal}"
+          alt="Nuestro último recuerdo"
+          onerror="this.style.display='none';
+          this.parentElement.style.background='#526b91';"
+        >
+
+        <div class="texto-final">
+          <h2>Nuestra historia continúa ❤️</h2>
+          <p>
+            Este no es el final de nuestra historia.
+            Solamente es el final de estas 60 páginas.
+            Todavía quedan muchísimos capítulos por vivir,
+            fotografías por guardar y momentos por compartir.
+
+            Te quiero muchísimo. 💗
+          </p>
+        </div>
+      </div>
+    `;
+  }
+
   let imagen = "";
 
-  // Todas las páginas pares tienen espacio para foto.
+  // Las fotografías aparecen cada tres páginas.
+  if (numero % 3 === 0) {
 
-  if (numero % 2 === 0) {
-
-    if (pagina.foto) {
-
-      imagen = `
-        <img class="foto"
-        src="${pagina.foto}"
-        alt="Nuestro recuerdo"
-        onerror="this.outerHTML='<div class=\\'foto-vacia\\'>📷<br><br>Coloca aquí tu fotografía</div>'">
-      `;
-
-    } else {
-
-      imagen = `
+    imagen = pagina.foto
+      ? `
+        <img
+          class="foto"
+          src="${pagina.foto}"
+          alt="Nuestro recuerdo"
+          onerror="this.outerHTML='<div class=\\'foto-vacia\\'>📷<br><br>Coloca aquí tu fotografía</div>'"
+        >
+      `
+      : `
         <div class="foto-vacia">
-          <span style="font-size:25px">📷</span>
+          <span style="font-size:24px">📷</span>
           <br>
-          Aquí puedes colocar
-          <br>
-          tu fotografía
+          Coloca aquí tu fotografía
         </div>
       `;
+  }
 
-    }
+  // Espacios de canciones.
+  let musica = "";
 
-  } else if (pagina.foto) {
-
-    imagen = `
-      <img class="foto" src="${pagina.foto}" alt="Nuestro recuerdo">
+  if (paginasCancion.includes(numero)) {
+    musica = `
+      <a
+        class="cancion"
+        href="${canciones[numero]}"
+        target="_blank"
+        rel="noopener"
+      >
+        <span>♫</span>
+        Spotify
+      </a>
     `;
-
   }
 
   return `
@@ -776,37 +937,88 @@ function contenido(pagina, numero) {
 
     <p>${pagina.texto}</p>
 
-    <p class="frase">${pagina.frase || ""}</p>
+    <p class="frase">${pagina.frase}</p>
 
-    <div class="numero">${numero} / 30</div>
+    ${musica}
+
+    <div class="numero">${numero} / 60</div>
   `;
 }
 
-/* ========================================
-   ACTUALIZAR PÁGINAS
-======================================== */
+/* ==========================================
+   CREAR DOBLE PÁGINA PANORÁMICA
+========================================== */
+
+function esDoble(numero) {
+  return dobles.includes(numero);
+}
+
+function mostrarDoble(numero) {
+
+  const izquierda = document.getElementById("izquierda");
+  const derecha = document.getElementById("derecha");
+
+  const ruta = fotosDobles[numero];
+
+  izquierda.innerHTML = "";
+  derecha.innerHTML = "";
+
+  const doble = document.createElement("div");
+  doble.className = "doble-imagen";
+
+  doble.innerHTML = `
+    <img
+      src="${ruta}"
+      alt="Fotografía panorámica de nuestros recuerdos"
+      onerror="
+        this.outerHTML='<div class=&quot;doble-error&quot;>📷 Coloca aquí tu fotografía panorámica</div>'
+      "
+    >
+  `;
+
+  izquierda.appendChild(doble);
+}
+
+/* ==========================================
+   ACTUALIZAR LIBRO
+========================================== */
 
 function actualizar() {
 
-  document.getElementById("izquierda").innerHTML =
-    contenido(paginas[indice], indice + 1);
+  const numero = indice + 1;
 
-  document.getElementById("derecha").innerHTML =
-    contenido(paginas[indice + 1], indice + 2);
+  const izquierda = document.getElementById("izquierda");
+  const derecha = document.getElementById("derecha");
+
+  // Comprobar si es una doble página panorámica.
+  if (esDoble(numero)) {
+
+    mostrarDoble(numero);
+
+  } else {
+
+    izquierda.innerHTML = contenido(paginas[indice], numero);
+
+    derecha.innerHTML = contenido(
+      paginas[indice + 1],
+      numero + 1
+    );
+
+  }
 
   document.getElementById("contador").textContent =
-    `Páginas ${indice + 1} - ${Math.min(indice + 2, 30)} de 30`;
+    `Páginas ${numero} - ${numero + 1} de 60`;
 
   document.getElementById("anterior").disabled =
     indice === 0;
 
   document.getElementById("siguiente").disabled =
-    indice >= 28;
+    indice >= 58;
 }
 
-/* ========================================
+/* ==========================================
    ABRIR LIBRO
-======================================== */
+========================================== */
 
 function abrirLibro() {
 
@@ -820,30 +1032,29 @@ function abrirLibro() {
 
 }
 
-/* ========================================
-   PASAR PÁGINA HACIA LA IZQUIERDA
-======================================== */
+/* ==========================================
+   PASAR PÁGINAS
+========================================== */
 
 function avanzar() {
 
-  if (!abierto || ocupado || indice >= 28) return;
+  if (!abierto || ocupado || indice >= 58) return;
 
   ocupado = true;
 
   const hoja = document.getElementById("hoja");
 
-  // Página que se está volteando.
+  const numeroActual = indice + 1;
 
+  // El frente es la página derecha actual.
   document.getElementById("frente").innerHTML =
     contenido(paginas[indice + 1], indice + 2);
 
-  // Página que aparece después del giro.
-
+  // El reverso es la siguiente página izquierda.
   document.getElementById("atras").innerHTML =
     contenido(paginas[indice + 2], indice + 3);
 
   hoja.style.display = "block";
-
   hoja.classList.remove("voltear");
 
   void hoja.offsetWidth;
@@ -857,18 +1068,16 @@ function avanzar() {
     actualizar();
 
     hoja.classList.remove("voltear");
-
     hoja.style.display = "none";
 
     ocupado = false;
 
   }, 900);
-
 }
 
-/* ========================================
-   REGRESAR PÁGINA
-======================================== */
+/* ==========================================
+   REGRESAR PÁGINAS
+========================================== */
 
 function retroceder() {
 
@@ -881,7 +1090,6 @@ function retroceder() {
   actualizar();
 
   ocupado = false;
-
 }
 
 </script>
