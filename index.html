@@ -338,7 +338,7 @@ body {
   color: #e64b72;
 }
 
-/* DOBLE PÁGINA */
+/* DOBLE PÁGINA: FOTOGRAFÍAS Y VIDEOS */
 
 .doble-imagen {
   position: absolute;
@@ -350,11 +350,16 @@ body {
   overflow: hidden;
 }
 
-.doble-imagen img {
+.doble-imagen img,
+.doble-imagen video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.doble-imagen video {
+  background: #000;
 }
 
 .doble-imagen::after {
@@ -718,10 +723,10 @@ const fotosDobles = {
   19: "imagenes/doble-2.png",
   29: "imagenes/doble-3.png",
   39: "imagenes/doble-4.png",
-  49: "imagenes/doble-5.png"
+  49: "video/wodstook.mp4"
 };
 
-const fotoFinal = "imagenes/ultima.png";
+const fotoFinal = "imagenes/x_1.png";
 
 /* CONTENIDO DE LAS 60 PÁGINAS */
 
@@ -1063,7 +1068,19 @@ function terminoCancion(numero) {
   }
 }
 
-/* DOBLE PÁGINA */
+/* DETENER VIDEO */
+
+function detenerVideoDoble() {
+  const video = document.querySelector(".doble-imagen video");
+
+  if (video) {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  }
+}
+
+/* DOBLE PÁGINA: FOTOGRAFÍAS Y VIDEOS */
 
 function esDoble(numero) {
   return dobles.includes(numero);
@@ -1084,15 +1101,37 @@ function mostrarDoble(numero) {
   const doble = document.createElement("div");
   doble.className = "doble-imagen";
 
-  doble.innerHTML = `
-    <img
-      src="${ruta}"
-      alt="Fotografía panorámica de nuestros recuerdos"
-      onerror="
-        this.outerHTML='<div class=&quot;doble-error&quot;>📷 Coloca aquí tu fotografía panorámica</div>'
-      "
-    >
-  `;
+  const esVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(ruta);
+
+  if (esVideo) {
+
+    doble.innerHTML = `
+      <video
+        src="${ruta}"
+        controls
+        autoplay
+        muted
+        playsinline
+        preload="metadata"
+        onerror="
+          this.outerHTML='<div class=&quot;doble-error&quot;>🎬 No se pudo cargar el video</div>'
+        "
+      ></video>
+    `;
+
+  } else {
+
+    doble.innerHTML = `
+      <img
+        src="${ruta}"
+        alt="Fotografía panorámica de nuestros recuerdos"
+        onerror="
+          this.outerHTML='<div class=&quot;doble-error&quot;>📷 Coloca aquí tu fotografía panorámica</div>'
+        "
+      >
+    `;
+
+  }
 
   document.querySelector(".paginas").appendChild(doble);
 }
@@ -1102,6 +1141,7 @@ function mostrarDoble(numero) {
 function actualizar() {
 
   detenerTodasLasCanciones();
+  detenerVideoDoble();
 
   const numero = indice + 1;
 
@@ -1156,6 +1196,7 @@ function avanzar() {
   if (!abierto || ocupado || indice >= 58) return;
 
   detenerTodasLasCanciones();
+  detenerVideoDoble();
 
   ocupado = true;
 
@@ -1195,6 +1236,7 @@ function retroceder() {
   if (!abierto || ocupado || indice <= 0) return;
 
   detenerTodasLasCanciones();
+  detenerVideoDoble();
 
   ocupado = true;
 
