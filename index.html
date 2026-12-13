@@ -262,8 +262,11 @@ body {
 .doble-imagen {
   position: absolute;
   inset: 0;
-  z-index: 5;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
   background: #e7eaf1;
+  overflow: hidden;
 }
 
 .doble-imagen img {
@@ -963,6 +966,10 @@ function mostrarDoble(numero) {
   izquierda.innerHTML = "";
   derecha.innerHTML = "";
 
+  // La imagen se coloca sobre TODO el libro abierto.
+  // Así ocupa la página izquierda y la derecha.
+  document.querySelector(".doble-imagen")?.remove();
+
   const doble = document.createElement("div");
   doble.className = "doble-imagen";
 
@@ -976,7 +983,8 @@ function mostrarDoble(numero) {
     >
   `;
 
-  izquierda.appendChild(doble);
+  // IMPORTANTE: se agrega a .paginas, no a .pagina izquierda.
+  document.querySelector(".paginas").appendChild(doble);
 }
 
 /* ==========================================
@@ -996,6 +1004,9 @@ function actualizar() {
     mostrarDoble(numero);
 
   } else {
+
+    // Quitar la fotografía panorámica al salir de esas páginas.
+    document.querySelector(".doble-imagen")?.remove();
 
     izquierda.innerHTML = contenido(paginas[indice], numero);
 
@@ -1043,8 +1054,6 @@ function avanzar() {
   ocupado = true;
 
   const hoja = document.getElementById("hoja");
-
-  const numeroActual = indice + 1;
 
   // El frente es la página derecha actual.
   document.getElementById("frente").innerHTML =
