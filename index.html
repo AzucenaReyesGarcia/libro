@@ -697,8 +697,7 @@ body {
   </div>
 
   <!-- BOTONES -->
-
-  <div class="controles">
+     <div class="controles">
     <button id="anterior" onclick="retroceder()" disabled>
       ← Anterior
     </button>
@@ -726,7 +725,7 @@ const canciones = {
   5:  { archivo: "musica/Bruno_Mars.mp3", nombre: "Locked Out Of Heaven", artista: "Bruno Mars" },
   13: { archivo: "musica/crecer_german.mp3", nombre: "Lo Que Te Amo", artista: "Crecer German" },
   25: { archivo: "musica/ruggero_pascuarelli.mp3", nombre: "Allá Voy", artista: "Ruggero Pasquarelli" },
-  32: { archivo: "musica/cancion4.mp3", nombre: "Canción 4", artista: "Para ti ❤️" },
+  32: { archivo: "musica/oscar_maydon.mp3", nombre: "Asquerosamente Rico", artista: "Oscar Maydon" },
   47: { archivo: "musica/cancion5.mp3", nombre: "Canción 5", artista: "Para ti ❤️" },
   55: { archivo: "musica/cancion6.mp3", nombre: "Canción 6", artista: "Para ti ❤️" }
 };
@@ -737,7 +736,7 @@ const fotosDobles = {
   9: "imagenes/doble-1.png",
   19: "imagenes/doble-2.png",
   29: "imagenes/doble-3.png",
-  39: "imagenes/doble-4.png",
+  39: "imagenes/doble_4.png",
   49: "video/wodstook.mp4"
 };
 
@@ -750,6 +749,29 @@ const imagenesPaginas = {
   32: "imagenes/pag_32.png",
   47: "imagenes/pag_47.png",
   55: "imagenes/pag_55.png"
+};
+
+/* FOTOGRAFÍAS INDIVIDUALES: PEGA AQUÍ LOS LINKS DE TUS IMÁGENES
+   Se muestran en las páginas múltiplos de 3 que no tienen diseño especial.
+   Pega enlaces directos a imágenes JPG, PNG o WEBP. */
+
+const fotosPaginas = {
+  3:  "PEGA_AQUI_EL_LINK_DE_LA_FOTO_3",
+  6:  "PEGA_AQUI_EL_LINK_DE_LA_FOTO_6",
+  12: "PEGA_AQUI_EL_LINK_DE_LA_FOTO_12",
+  15: "PEGA_AQUI_EL_LINK_DE_LA_FOTO_15",
+  18: "PEGA_AQUI_EL_LINK_DE_LA_FOTO_18",
+  21: "PEGA_AQUI_EL_LINK_DE_LA_FOTO_21",
+  24: "PEGA_AQUI_EL_LINK_DE_LA_FOTO_24",
+  27: "PEGA_AQUI_EL_LINK_DE_LA_FOTO_27",
+  33: "PEGA_AQUI_EL_LINK_DE_LA_FOTO_33",
+  36: "PEGA_AQUI_EL_LINK_DE_LA_FOTO_36",
+  42: "imagenes/mama.png",
+  45: "PEGA_AQUI_EL_LINK_DE_LA_FOTO_45",
+  48: "PEGA_AQUI_EL_LINK_DE_LA_FOTO_48",
+  51: "PEGA_AQUI_EL_LINK_DE_LA_FOTO_51",
+  54: "PEGA_AQUI_EL_LINK_DE_LA_FOTO_54",
+  57: "PEGA_AQUI_EL_LINK_DE_LA_FOTO_57"
 };
 
 const fotoFinal = "imagenes/x_1.png";
@@ -800,7 +822,7 @@ const textos = [
 "Qué bonito es coincidir con alguien y descubrir que puede convertirse en una persona tan importante.",
 "Me gusta saber que hay alguien con quien puedo compartir mis alegrías y también mis días difíciles.",
 "Hay personas que se vuelven especiales sin darse cuenta. Tú eres una de ellas.",
-"Hay algo de lo que no siempre sé cómo hablar contigo, pero no porque no quiera hacerlo. Sé que estos meses han sido distintos y que extrañar a tu mami forma parte de todo lo que estás viviendo.  Sé que la ausencia de tu mamá es algo muy profundo, y no pretendo encontrar palabras que lo hagan desaparecer. Solo quiero que, cuando llegues a estas páginas, sientas que puedes contar conmigo.",
+"Hay algo de lo que no siempre sé cómo hablar contigo, pero no porque no quiera hacerlo. Sé que estos meses han sido distintos y que extrañar a tu mami forma parte de todo lo que estás viviendo.  Sé que la ausencia de tu mamá es algo muy profundo, y no pretendo encontrar palabras que lo hagan desaparecer. ",
 "Ojalá pudiera hacer que este dolor desapareciera, pero sé que no puedo. Lo que sí puedo hacer es estar a tu lado, abrazarte y recordarte que no tienes que atravesar todo esto solo. Hay cosas que no sé cómo arreglar, y esta es una de ellas. No puedo quitarte la tristeza ni hacer que la extrañes menos, pero sí puedo quedarme contigo y abrazarte.",
 "A veces pienso en todo lo que significa querer a alguien que ya no está cerca. Sé que tu mami ocupa un lugar enorme en tu vida, y no quiero que sientas que tienes que dejar de hablar de ella conmigo. Al contrario me gustaría conocer las historias que la hacen vivir en tus recuerdos.",
 "Todo lo que compartimos tiene un valor especial para mí.",
@@ -830,7 +852,7 @@ const paginas = Array.from({length: 60}, (_, i) => ({
   titulo: titulos[i] || "",
   texto: textos[i] || "",
   frase: frases[i] || "",
-  foto: i % 3 === 2 ? `imagenes/foto${i + 1}.jpg` : null
+  foto: fotosPaginas[i + 1] || null
 }));
 
 /* VARIABLES */
@@ -1035,7 +1057,6 @@ function reproducirCancion(numero) {
     boton.setAttribute("aria-label", "Reproducir");
   }
 }
-
 function actualizarDuracion(numero) {
   const audio = obtenerAudio(numero);
   const total = document.getElementById(`tiempo-total-${numero}`);
