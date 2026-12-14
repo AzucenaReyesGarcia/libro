@@ -203,6 +203,7 @@ body {
   text-align: center;
   color: #9299a6;
   font-size: 10px;
+  z-index: 7;
 }
 
 /* FOTOGRAFÍAS */
@@ -230,6 +231,19 @@ body {
   text-align: center;
   color: #7891b1;
   font-size: 12px;
+}
+
+/* PÁGINA 25: IMAGEN A PANTALLA COMPLETA DE UNA SOLA HOJA */
+
+.foto-pagina-25 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  z-index: 1;
 }
 
 /* REPRODUCTOR MP3 */
@@ -712,11 +726,13 @@ const paginasCancion = [5, 13, 25, 32, 47, 55];
 const canciones = {
   5:  { archivo: "musica/Bruno_Mars.mp3", nombre: "Locked Out Of Heaven", artista: "Bruno Mars" },
   13: { archivo: "musica/crecer_german.mp3", nombre: "Lo Que Te Amo", artista: "Crecer German" },
-  25: { archivo: "musica/cancion3.mp3", nombre: "Canción 3", artista: "Para ti ❤️" },
+  25: { archivo: "musica/ruggero_pascuarelli.mp3", nombre: "Allá Voy", artista: "Ruggero Pasquarelli" },
   32: { archivo: "musica/cancion4.mp3", nombre: "Canción 4", artista: "Para ti ❤️" },
   47: { archivo: "musica/cancion5.mp3", nombre: "Canción 5", artista: "Para ti ❤️" },
   55: { archivo: "musica/cancion6.mp3", nombre: "Canción 6", artista: "Para ti ❤️" }
 };
+
+/* FOTOGRAFÍAS DE DOBLE PÁGINA */
 
 const fotosDobles = {
   9: "imagenes/doble-1.png",
@@ -726,6 +742,13 @@ const fotosDobles = {
   49: "video/wodstook.mp4"
 };
 
+/* FOTOGRAFÍA EXCLUSIVA DE LA PÁGINA 25 */
+
+const imagenesPaginas = {
+  25: "imagenes/pag_25.png",
+  
+};
+
 const fotoFinal = "imagenes/x_1.png";
 
 /* CONTENIDO DE LAS 60 PÁGINAS */
@@ -733,10 +756,11 @@ const fotoFinal = "imagenes/x_1.png";
 const titulos = [];
 
 const textos = [
-"Este pequeño libro está hecho especialmente para ti. Quiero guardar aquí algunos pensamientos, recuerdos y sentimientos que hacen que nuestra historia sea tan especial.",
+"Hice este pequeño libro pensando en ti y en todas esas veces en las que quizá no tengas un buen día, te sientas triste o simplemente necesites un poquito de amor. Quiero que cuando eso pase lo puedas abrir y recordar lo importante que eres para mí, lo mucho que te amo y lo feliz que me hace tenerte en mi vida. No siempre voy a poder estar a tu lado para abrazarte o decirte cuánto te quiero, pero quiero que esto te recuerde que siempre tienes a alguien que cree en ti, que te admira y que te elige. Así que, cuando el mundo se sienta un poquito pesado, vuelve aquí. ❤️",
+
 "Hay momentos que parecen pequeños cuando suceden, pero con el tiempo se convierten en recuerdos enormes. Así comenzó nuestra historia, sin saber todo lo bonito que vendría después.",
 "Entre tantas personas en el mundo, tuve la suerte de encontrarte. Me encanta poder compartir contigo mis días, mis pensamientos y hasta mis tonterías.",
-"Me gusta cuando sonríes, cuando haces bromas y cuando consigues que un día cualquiera se convierta en uno de mis favoritos.",
+"Me gusta cuando sonríes, cuando haces bromas y cuando consigues que un día cualquiera se convierta en uno de mis favoritos. Me encanta esa manera que tienes de hacerme feliz sin siquiera darte cuenta",
 "Can i just stay here spend the rest of my days here 🤍.",
 "Contigo he descubierto que la felicidad también está en las cosas sencillas: una conversación, un abrazo, una mirada o simplemente saber que estás ahí.",
 "Gracias por tu tiempo, por tus detalles, por escucharme y por todos esos momentos en los que me haces sentir querida.",
@@ -755,7 +779,7 @@ const textos = [
 "A veces basta con estar juntos para que cualquier lugar se vuelva especial. No importa tanto dónde estemos, sino con quién.",
 "Me gustan tus mensajes, tus sorpresas, tus ocurrencias y esas cosas que haces sin imaginar cuánto pueden alegrarme el día.",
 "Quiero que siempre podamos hablar con confianza, escucharnos y sentir que podemos ser nosotros mismos.",
-"Si pudiera volver al principio y conocer todo lo que hemos vivido, volvería a darme la oportunidad de conocerte.",
+"Mi niño para esos días en los que no te sientes bien quisiera poder quitarte cualquier dolor y hacer que te sientas mejor enseguida. Recuerda que no estás solito, que aquí estoy para cuidarte, consentirte y acompañarte en lo que necesites. No tienes que ser fuerte todo el tiempo también puedes descansar y dejarte cuidar. Ojalá pudiera darte un abrazo que te hiciera sentir mejor.",
 "Otra página, otra fotografía y otro pedacito de nuestra historia. Quiero que este libro se llene de momentos que nos hagan sonreír.",
 "Hay canciones que se convierten en recuerdos porque nos hacen pensar inmediatamente en alguien.",
 "Deseo que sigamos creciendo, que cumplamos nuestros sueños y que podamos acompañarnos en cada nueva etapa.",
@@ -845,19 +869,6 @@ function contenido(pagina, numero) {
     `;
   }
 
-  let imagen = "";
-
-  if (numero % 3 === 0) {
-    imagen = `
-      <img
-        class="foto"
-        src="${pagina.foto}"
-        alt="Nuestro recuerdo"
-        onerror="this.outerHTML='<div class=\\'foto-vacia\\'>📷<br><br>Coloca aquí tu fotografía</div>'"
-      >
-    `;
-  }
-
   let musica = "";
 
   if (paginasCancion.includes(numero)) {
@@ -912,6 +923,36 @@ function contenido(pagina, numero) {
           <button type="button" id="silencio-${numero}" aria-label="Silenciar" onclick="silenciarCancion(${numero})">♪</button>
         </div>
       </div>
+    `;
+  }
+
+  /* PÁGINA 25: SOLAMENTE IMAGEN Y MÚSICA */
+
+  if (numero === 25) {
+    return `
+      <img
+        class="foto-pagina-25"
+        src="${imagenesPaginas[25]}"
+        alt="Nuestro recuerdo"
+        onerror="this.style.display='none'"
+      >
+
+      ${musica}
+
+      <div class="numero">25 / 60</div>
+    `;
+  }
+
+  let imagen = "";
+
+  if (numero % 3 === 0) {
+    imagen = `
+      <img
+        class="foto"
+        src="${pagina.foto}"
+        alt="Nuestro recuerdo"
+        onerror="this.outerHTML='<div class=\\'foto-vacia\\'>📷<br><br>Coloca aquí tu fotografía</div>'"
+      >
     `;
   }
 
