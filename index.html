@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -233,9 +232,9 @@ body {
   font-size: 12px;
 }
 
-/* PÁGINA 25: IMAGEN A PANTALLA COMPLETA DE UNA SOLA HOJA */
+/* IMÁGENES A PANTALLA COMPLETA EN PÁGINAS DE MÚSICA */
 
-.foto-pagina-25 {
+.foto-pagina-musica {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -742,11 +741,15 @@ const fotosDobles = {
   49: "video/wodstook.mp4"
 };
 
-/* FOTOGRAFÍA EXCLUSIVA DE LA PÁGINA 25 */
+/* IMÁGENES DE LAS PÁGINAS DE MÚSICA */
 
 const imagenesPaginas = {
+  5:  "imagenes/pag_5.png",
+  13: "imagenes/pag_13.png",
   25: "imagenes/pag_25.png",
-  
+  32: "imagenes/pag_32.png",
+  47: "imagenes/pag_47.png",
+  55: "imagenes/pag_55.png"
 };
 
 const fotoFinal = "imagenes/x_1.png";
@@ -797,9 +800,9 @@ const textos = [
 "Qué bonito es coincidir con alguien y descubrir que puede convertirse en una persona tan importante.",
 "Me gusta saber que hay alguien con quien puedo compartir mis alegrías y también mis días difíciles.",
 "Hay personas que se vuelven especiales sin darse cuenta. Tú eres una de ellas.",
-"Me gusta nuestra historia, con sus momentos divertidos, sus aprendizajes y todos sus pequeños detalles.",
-"Quiero seguir descubriendo cosas nuevas de ti y seguir creando recuerdos que nos hagan felices.",
-"Un abrazo tuyo puede convertir un día complicado en uno mucho más bonito.",
+"Hay algo de lo que no siempre sé cómo hablar contigo, pero no porque no quiera hacerlo. Sé que estos meses han sido distintos y que extrañar a tu mami forma parte de todo lo que estás viviendo.  Sé que la ausencia de tu mamá es algo muy profundo, y no pretendo encontrar palabras que lo hagan desaparecer. Solo quiero que, cuando llegues a estas páginas, sientas que puedes contar conmigo.",
+"Ojalá pudiera hacer que este dolor desapareciera, pero sé que no puedo. Lo que sí puedo hacer es estar a tu lado, abrazarte y recordarte que no tienes que atravesar todo esto solo. Hay cosas que no sé cómo arreglar, y esta es una de ellas. No puedo quitarte la tristeza ni hacer que la extrañes menos, pero sí puedo quedarme contigo y abrazarte.",
+"A veces pienso en todo lo que significa querer a alguien que ya no está cerca. Sé que tu mami ocupa un lugar enorme en tu vida, y no quiero que sientas que tienes que dejar de hablar de ella conmigo. Al contrario me gustaría conocer las historias que la hacen vivir en tus recuerdos.",
 "Todo lo que compartimos tiene un valor especial para mí.",
 "Me gusta pensar que hemos creado nuestro propio universo lleno de recuerdos y pequeñas costumbres.",
 "Quiero que sigamos viviendo aventuras y encontrando motivos para sonreír.",
@@ -926,20 +929,20 @@ function contenido(pagina, numero) {
     `;
   }
 
-  /* PÁGINA 25: SOLAMENTE IMAGEN Y MÚSICA */
+  /* PÁGINAS DE MÚSICA: IMAGEN A PANTALLA COMPLETA Y REPRODUCTOR */
 
-  if (numero === 25) {
+  if (paginasCancion.includes(numero)) {
     return `
       <img
-        class="foto-pagina-25"
-        src="${imagenesPaginas[25]}"
+        class="foto-pagina-musica"
+        src="${imagenesPaginas[numero]}"
         alt="Nuestro recuerdo"
         onerror="this.style.display='none'"
       >
 
       ${musica}
 
-      <div class="numero">25 / 60</div>
+      <div class="numero">${numero} / 60</div>
     `;
   }
 
