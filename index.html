@@ -194,6 +194,25 @@ body {
   margin-top: 20px;
 }
 
+/* LISTAS DE LAS PÁGINAS 57 Y 58 */
+
+.lista-frases {
+  margin: 12px 0 12px 22px;
+  padding: 0 5px;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(15px,2vw,21px);
+  line-height: 1.45;
+}
+
+.lista-frases li {
+  padding-left: 4px;
+  margin-bottom: 5px;
+}
+
+.lista-frases li::marker {
+  color: #d35c83;
+}
+
 .numero {
   position: absolute;
   bottom: 11px;
@@ -697,7 +716,7 @@ body {
   </div>
 
   <!-- BOTONES -->
-     <div class="controles">
+  <div class="controles">
     <button id="anterior" onclick="retroceder()" disabled>
       ← Anterior
     </button>
@@ -714,8 +733,7 @@ body {
 </div>
 
 <script>
-
-/* CONFIGURACIÓN */
+  /* CONFIGURACIÓN */
 
 const dobles = [9, 19, 29, 39, 49];
 
@@ -809,14 +827,14 @@ const textos = [
 "Hay canciones que se convierten en recuerdos porque nos hacen pensar inmediatamente en alguien.",
 "Quizá no siempre encuentre las palabras exactas para explicarte lo importante que eres para mí, pero espero que nunca dudes de todo lo que te quiero y de lo feliz que me hace estar a tu lado.",
 "Soy una niña muy complicada lo se también enojona y un poco celosa pero esta niña te ama mas que nada en este mundo y no dudaría ni un segundo en dar mi vida por ti.",
-"De verdad epero que Dios me permita disfrutar de mucho más tiempo a tu lado, porque si algo tengo claro es que conocerte fue una de las cosas más bonitas que me pudieron pasar.",
+"De verdad espero que Dios me permita disfrutar de mucho más tiempo a tu lado, porque si algo tengo claro es que conocerte fue una de las cosas más bonitas que me pudieron pasar.",
 "Cada fotografía guarda una historia y cada historia tiene un lugar especial en mi corazón.",
 "Quiero que siempre tengamos recuerdos que nos hagan sonreír, incluso cuando pasen muchos años.",
 "Nunca olvides lo mucho que vales, lo especial que eres y lo importante que puedes llegar a ser.",
 "Te quiero por lo que eres, por lo que compartimos y por todas esas cosas que hacen que nuestra historia sea solamente nuestra.",
 "Me encanta verte feliz cuando gana el América y escucharte analizar cada jugada como si fueras el entrenador. Te quiero, aunque a veces el equipo se lleve más atención que yo 😂",
 "Aunque a veces no lo parezca, siempre presto atención a las cosas que te gustan y a todo lo que te emociona. Quiero conocer siempre un poquito más de ti: tus gustos, tus sueños y todo aquello que te hace feliz.",
-"Sé cuánto disfrutas los videojuegos y me encanta conocer esas pequeñas cosas que te hacen ser tú. Aunque a mí, no me gustan mucho, por ti puedo hacer el esfuerzo de jugar contigo, aunque sea malísima.",
+"Se cuánto disfrutas los videojuegos y me encanta conocer esas pequeñas cosas que te hacen ser tú. Aunque a mí, no me gustan mucho, por ti puedo hacer el esfuerzo de jugar contigo, aunque sea malísima.",
 
 "Cada momento tiene algo que enseñarnos y cada recuerdo es una pequeña parte de nuestra historia.",
 "Me siento afortunada de poder conocerte un poquito más cada día.",
@@ -839,15 +857,50 @@ const textos = [
 "Esta historia no necesita ser perfecta, solamente necesita ser nuestra.",
 "Qué bonito es encontrar un lugar donde uno puede sentirse querido y escuchado.",
 "Quiero seguir compartiendo contigo momentos que algún día recordemos con una sonrisa.",
-"Cada día es una nueva oportunidad para crear un recuerdo bonito.",
-"Me gusta pensar que todavía nos esperan muchísimas sorpresas.",
-"Gracias por cada instante, cada detalle y cada sonrisa compartida.",
+"Eres:",
+"•••",
+"Amo de ti:",
 "Este libro termina, pero todavía tenemos muchísimas historias por escribir.",
 "Quiero que siempre recuerdes que ocupas un lugar muy especial en mi corazón.",
 "Y si pudiera pedir algo, sería que nos queden muchísimas páginas más por compartir."
 ];
-
 const frases = [];
+
+frases[56] = [
+  "mi novio",
+  "mi persona favorita",
+  "mi mejor amigo",
+  "mi hombre",
+  "mi alma",
+  "mi corazón"
+];
+
+frases[57] = [
+  "mi paz",
+  "mi lugar seguro",
+  "mi hogar",
+  "mi todo",
+  "mi felicidad",
+  "mi consuelo",
+  "mi luz en la obsuridad",
+  "mi fuerza cuando soy débil",
+  "mi sueño hecho realidad",
+  "mi vida",
+  "mi angel",
+];
+
+frases[58] = [
+  "Tu sonrisa",
+  "Tus abrazos",
+  "Tus ocurrencias",
+  "Tus ojitos cuando me miras",
+  "Tu forma de querer",
+  "Tus besos",
+  "Tu olor",
+  "Tu manera de cuidarme",
+  "Tu voz",
+  "Tu risa y muchas cosas más que me hacen quererte cada día más..."
+];
 
 const paginas = Array.from({length: 60}, (_, i) => ({
   titulo: titulos[i] || "",
@@ -982,6 +1035,10 @@ function contenido(pagina, numero) {
     `;
   }
 
+  const lista = Array.isArray(pagina.frase)
+    ? `<ul class="lista-frases">${pagina.frase.map(palabra => `<li>${palabra}</li>`).join("")}</ul>`
+    : (pagina.frase ? `<p class="frase">${pagina.frase}</p>` : "");
+
   return `
     <div class="decoracion">♥</div>
 
@@ -991,7 +1048,7 @@ function contenido(pagina, numero) {
 
     ${pagina.texto ? `<p>${pagina.texto}</p>` : ""}
 
-    ${pagina.frase ? `<p class="frase">${pagina.frase}</p>` : ""}
+    ${lista}
 
     ${musica}
 
@@ -1058,6 +1115,7 @@ function reproducirCancion(numero) {
     boton.setAttribute("aria-label", "Reproducir");
   }
 }
+
 function actualizarDuracion(numero) {
   const audio = obtenerAudio(numero);
   const total = document.getElementById(`tiempo-total-${numero}`);
@@ -1133,7 +1191,6 @@ function terminoCancion(numero) {
     boton.setAttribute("aria-label", "Reproducir");
   }
 }
-
 /* DETENER VIDEO */
 
 function detenerVideoDoble() {
