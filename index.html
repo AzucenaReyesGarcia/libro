@@ -226,7 +226,8 @@ body {
 
 /* FOTOGRAFÍAS */
 
-.foto {
+.foto,
+.video {
   display: block;
   width: 100%;
   height: 180px;
@@ -262,6 +263,20 @@ body {
   object-position: center;
   display: block;
   z-index: 1;
+}
+
+/* VIDEO INDIVIDUAL A PÁGINA COMPLETA */
+
+.video-pagina-completa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  z-index: 1;
+  background: #000;
 }
 
 /* IMÁGENES A PANTALLA COMPLETA EN PÁGINAS DE MÚSICA */
@@ -402,7 +417,6 @@ body {
   object-fit: cover;
   display: block;
 }
-
 .doble-imagen video {
   background: #000;
 }
@@ -611,6 +625,7 @@ body {
   }
 
   .foto,
+  .video,
   .foto-vacia {
     height: 31vw;
     min-height: 105px;
@@ -809,6 +824,134 @@ const fotosPaginas = {
   57: "PEGA_AQUI_EL_LINK_DE_LA_FOTO_57"
 };
 
+/* VIDEOS EN EL ESPACIO DEL TAMAÑO DE UNA FOTOGRAFÍA */
+const videosPaginas = {
+  1: "",
+  2: "",
+  3: "",
+  4: "",
+  5: "",
+  6: "",
+  7: "",
+  8: "",
+  9: "",
+  10: "",
+  11: "",
+    12: "",
+  13: "",
+  14: "",
+  15: "video/pag 15.mp4",
+  16: "",
+  17: "",
+  18: "",
+  19: "",
+  20: "",
+  21: "",
+  22: "",
+  23: "",
+  24: "",
+  25: "",
+  26: "",
+  27: "",
+  28: "",
+  29: "",
+  30: "",
+  31: "",
+  32: "",
+  33: "",
+  34: "",
+  35: "",
+  36: "",
+  37: "",
+  38: "",
+  39: "",
+  40: "",
+  41: "",
+  42: "",
+  43: "",
+  44: "",
+  45: "video/pag 45.mp4",
+  46: "",
+  47: "",
+  48: "",
+  49: "",
+  50: "",
+  51: "",
+  52: "",
+  53: "",
+  54: "",
+  55: "",
+  56: "",
+  57: "",
+  58: "",
+  59: "",
+  60: ""
+};
+
+/* VIDEOS INDIVIDUALES A PÁGINA COMPLETA */
+const videosPaginaCompleta = {
+  1: "",
+  2: "",
+  3: "",
+  4: "",
+  5: "",
+  6: "",
+  7: "",
+  8: "",
+  9: "",
+  10: "",
+  11: "",
+  12: "",
+  13: "",
+  14: "",
+  15: "",
+  16: "",
+  17: "",
+  18: "",
+  19: "",
+  20: "",
+  21: "",
+  22: "",
+  23: "",
+  24: "",
+  25: "",
+  26: "",
+  27: "",
+  28: "",
+  29: "",
+  30: "",
+  31: "",
+  32: "",
+  33: "",
+  34: "",
+  35: "",
+  36: "",
+  37: "",
+  38: "",
+  39: "",
+  40: "",
+  41: "",
+  42: "",
+  43: "",
+  44: "",
+  45: "",
+  46: "",
+  47: "",
+  48: "",
+  49: "",
+  50: "",
+  51: "",
+  52: "",
+  53: "",
+  54: "",
+  55: "",
+  56: "",
+  57: "",
+  58: "",
+  59: "",
+  60: ""
+};
+
 /* IMÁGENES INDIVIDUALES A PÁGINA COMPLETA */
 
 const fotosPaginaCompleta = {
@@ -927,7 +1070,7 @@ const textos = [
 "Ojalá pudiera hacer que este dolor desapareciera, pero sé que no puedo. Lo que sí puedo hacer es estar a tu lado, abrazarte y recordarte que no tienes que atravesar todo esto solo. Hay cosas que no sé cómo arreglar, y esta es una de ellas. No puedo quitarte la tristeza ni hacer que la extrañes menos, pero sí puedo quedarme contigo y abrazarte.",
 "A veces pienso en todo lo que significa querer a alguien que ya no está cerca. Sé que tu mami ocupa un lugar enorme en tu vida, y no quiero que sientas que tienes que dejar de hablar de ella conmigo. Al contrario me gustaría conocer las historias que la hacen vivir en tus recuerdos.",
 "Todo lo que compartimos tiene un valor especial para mí.",
-"Me gusta pensar que hemos creado nuestro propio universo lleno de recuerdos y pequeñas costumbres.",
+"Si tuviera que hablar de mi parte favorita, hablaría de cómo tú y yo nos convertimos en nosotros y lo bonita que es mi vida desde que estás tú.",
 "Quiero que sigamos viviendo aventuras y encontrando motivos para sonreír.",
 "Siempre habrá algo bonito que recordar de cada etapa que compartimos.",
 "Gracias por todas las veces que has conseguido alegrarme el día sin siquiera darte cuenta.",
@@ -1003,6 +1146,20 @@ let ocupado = false;
 function contenido(pagina, numero) {
 
   if (!pagina) return "";
+
+  /* VIDEO PERSONALIZADO DE UNA SOLA PÁGINA */
+  if (videosPaginaCompleta[numero]) {
+    return `
+      <video
+        class="video-pagina-completa"
+        src="${videosPaginaCompleta[numero]}"
+        controls
+        playsinline
+        preload="metadata"
+      ></video>
+      <div class="numero">${numero} / 60</div>
+    `;
+  }
 
   /* IMAGEN PERSONALIZADA DE UNA SOLA PÁGINA */
   if (fotosPaginaCompleta[numero]) {
@@ -1099,8 +1256,7 @@ function contenido(pagina, numero) {
       </div>
     `;
   }
-
-  /* PÁGINAS DE MÚSICA: IMAGEN A PANTALLA COMPLETA Y REPRODUCTOR */
+    /* PÁGINAS DE MÚSICA: IMAGEN A PANTALLA COMPLETA Y REPRODUCTOR */
 
   if (paginasCancion.includes(numero)) {
     return `
@@ -1120,14 +1276,26 @@ function contenido(pagina, numero) {
   let imagen = "";
 
   if (numero % 3 === 0) {
-    imagen = `
-      <img
-        class="foto"
-        src="${pagina.foto}"
-        alt="Nuestro recuerdo"
-        onerror="this.outerHTML='<div class=\\'foto-vacia\\'>📷<br><br>Coloca aquí tu fotografía</div>'"
-      >
-    `;
+    if (videosPaginas[numero]) {
+      imagen = `
+        <video
+          class="video"
+          src="${videosPaginas[numero]}"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+      `;
+    } else {
+      imagen = `
+        <img
+          class="foto"
+          src="${pagina.foto}"
+          alt="Nuestro recuerdo"
+          onerror="this.outerHTML='<div class=\\'foto-vacia\\'>📷<br><br>Coloca aquí tu fotografía</div>'"
+        >
+      `;
+    }
   }
 
   const lista = Array.isArray(pagina.frase)
